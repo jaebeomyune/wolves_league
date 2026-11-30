@@ -126521,7 +126521,8 @@ b=m.h(0,p)
 b=b==null?a1:J.oc(b)
 d.push(new A.eR(1,B.bN,a0.aCM(p,a5,b===!0),a1))}r=A.b([l,B.cB,A.aH(d,B.r,B.f,B.h,0,a1,a1),B.cU],e)
 if(J.yN(f)){l=A.bo(8)
-r.push(A.b4(a1,A.I("\uacbd\uae30\uac00 \uc5c6\uc2b5\ub2c8\ub2e4.",a1,a1,a1,a1,a1,A.T(a1,a1,B.H,a1,a1,a1,a1,a1,a2,a1,a1,14,a1,a1,B.i,a1,1.43,!0,a1,-0.6,a1,a1,a1,a1,a1,a1).ex(-0.6),B.b0,a1,a1),B.q,a1,a1,new A.aZ(B.bl,a1,a1,l,a1,a1,B.I),a1,a1,a1,B.B6,a1,a1,a1))}for(l=A.Zf(f,0,t.Tt),d=J.bA(l.a),l=l.b,c=new A.AA(d,l);c.t();){b=c.c
+d=s==null||s.a===0?"\uacbd\uae30\uac00 \uc5c6\uc2b5\ub2c8\ub2e4.":"\uc6b0\ub9ac\ud300 \uacbd\uae30\uac00 \uc5c6\uc2b5\ub2c8\ub2e4."
+r.push(A.b4(a1,A.I(d,a1,a1,a1,a1,a1,A.T(a1,a1,B.H,a1,a1,a1,a1,a1,a2,a1,a1,14,a1,a1,B.i,a1,1.43,!0,a1,-0.6,a1,a1,a1,a1,a1,a1).ex(-0.6),B.b0,a1,a1),B.q,a1,a1,new A.aZ(B.bl,a1,a1,l,a1,a1,B.I),a1,a1,a1,B.B6,a1,a1,a1))}for(l=A.Zf(f,0,t.Tt),d=J.bA(l.a),l=l.b,c=new A.AA(d,l);c.t();){b=c.c
 b=b>=0?new A.ae(l+b,d.gO()):A.a_(A.co())
 a=A.b([],e)
 if(b.a>0)a.push(B.eC)
@@ -129332,7 +129333,7 @@ if(n.gps())r.push(B.ahV)
 s.push(A.dv(B.aD,new A.ab(B.a4b,A.aH(r,B.r,B.f,B.aK,0,p,p),p),B.Q,!1,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,p,new A.axI(a),p,p,p,p,p,p,!1,B.aE))}s.push(B.aw)
 s.push(A.I("Copyright \xa9 2026 ON THE ICE. All rights reserved.",p,p,p,p,p,A.T(p,p,B.H,p,p,p,p,p,o,p,p,12,p,p,B.i,p,p,!0,p,-0.6,p,p,p,p,p,p),p,p,p))
 s.push(B.cB)
-s.push(A.I("\ubc84\uc804 1130.1435",p,p,p,p,p,A.T(p,p,B.bd,p,p,p,p,p,o,p,p,12,p,p,B.i,p,p,!0,p,-0.6,p,p,p,p,p,p),p,p,p))
+s.push(A.I("\ubc84\uc804 1130.1443",p,p,p,p,p,A.T(p,p,B.bd,p,p,p,p,p,o,p,p,12,p,p,B.i,p,p,!0,p,-0.6,p,p,p,p,p,p),p,p,p))
 return A.jf(A.b([l,m,new A.ab(B.a44,A.at(s,B.r,B.f,B.h,0,B.u),p)],k),B.a6)}}
 A.axK.prototype={
 $4$dot$onTap(a,b,c,d){var s=null,r=d==null?new A.axL(this.a,a,b):d,q=A.b([A.I(a,s,s,s,s,s,A.T(s,s,B.y,s,s,s,s,s,"Pretendard",s,s,16,s,s,B.t,s,s,!0,s,-0.6,s,s,s,s,s,s),s,s,s)],t.p)
