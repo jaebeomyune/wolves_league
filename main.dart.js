@@ -129392,7 +129392,7 @@ if(o.gpt())l.push(B.ahZ)
 n.push(A.da(B.aE,new A.ab(B.a4c,A.aF(l,B.r,B.f,B.aI,0,q,q),q),B.N,!1,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,new A.axF(a),q,q,q,q,q,q,!1,B.at))}n.push(B.au)
 n.push(A.I("Copyright \xa9 2026 ON THE ICE. All rights reserved.",q,q,q,q,q,A.S(q,q,B.H,q,q,q,q,q,p,q,q,12,q,q,B.i,q,q,!0,q,-0.6,q,q,q,q,q,q),q,q,q))
 n.push(B.cB)
-n.push(A.I("\ubc84\uc804 1201.1052",q,q,q,q,q,A.S(q,q,B.bf,q,q,q,q,q,p,q,q,12,q,q,B.i,q,q,!0,q,-0.6,q,q,q,q,q,q),q,q,q))
+n.push(A.I("\ubc84\uc804 1203.1635",q,q,q,q,q,A.S(q,q,B.bf,q,q,q,q,q,p,q,q,12,q,q,B.i,q,q,!0,q,-0.6,q,q,q,q,q,q),q,q,q))
 m.push(new A.ab(B.a45,A.ar(n,B.r,B.f,B.h,0,B.u),q))
 return A.jf(m,B.a3)}}
 A.axI.prototype={
