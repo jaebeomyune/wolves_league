@@ -129808,7 +129808,7 @@ if(o.gmg())l.push(B.aiR)
 n.push(A.d8(B.aA,new A.a7(B.a4L,A.an(l,B.o,B.f,B.aK,0,q,q),q),B.O,!1,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,new A.axT(a),q,q,q,q,q,q,!1,B.as))}n.push(B.au)
 n.push(A.B("Copyright \xa9 2026 ON THE ICE. All rights reserved.",q,q,q,q,q,A.N(q,q,B.F,q,q,q,q,q,p,q,q,12,q,q,B.i,q,q,!0,q,-0.6,q,q,q,q,q,q),q,q,q))
 n.push(B.ct)
-n.push(A.B("\ubc84\uc804 1204.1402",q,q,q,q,q,A.N(q,q,B.b1,q,q,q,q,q,p,q,q,12,q,q,B.i,q,q,!0,q,-0.6,q,q,q,q,q,q),q,q,q))
+n.push(A.B("\ubc84\uc804 1204.1409",q,q,q,q,q,A.N(q,q,B.b1,q,q,q,q,q,p,q,q,12,q,q,B.i,q,q,!0,q,-0.6,q,q,q,q,q,q),q,q,q))
 m.push(new A.a7(B.a4E,A.al(n,B.o,B.f,B.h,0,B.t),q))
 return A.h8(m,B.a5)}}
 A.axW.prototype={
@@ -129865,42 +129865,42 @@ A.aU9.prototype={
 $1(a){return this.a.a.$0()},
 $S:5}
 A.aeR.prototype={
-G(a){var s,r,q,p,o,n,m,l,k=null,j="Pretendard",i=a.a9(t.G).f,h=i.gcA()?k:i.gjY(),g=new A.b_9(),f=new A.b_c(this,g),e=new A.b_a(this,g)
-if(i.glw())s="\uc2ec\ud310 \uac8c\uc2dc\ud310"
-else if(i.gcA()||i.gBU().length===0)s="\ud300 \uac8c\uc2dc\ud310"
-else{r=B.b.ga0(i.gBU())
+G(a){var s,r,q,p,o,n,m,l,k,j=null,i="Pretendard",h=a.a9(t.G).f,g=h.gcA()?j:h.gjY(),f=new A.b_9(),e=new A.b_c(this,f),d=new A.b_a(this,f)
+if(h.glw())s="\uc2ec\ud310 \uac8c\uc2dc\ud310"
+else if(h.gcA()||h.gBU().length===0)s="\ud300 \uac8c\uc2dc\ud310"
+else{r=B.b.ga0(h.gBU())
 r=r==="#news"?"\ub274\uc2a4":r+" \uac8c\uc2dc\ud310"
-s=r}r=A.B("ON THE ICE",k,k,k,k,k,A.N(k,k,B.y,k,k,k,k,k,j,k,k,24,k,k,B.q,k,1.2,!0,k,-0.6,k,k,k,k,k,k),k,k,k)
-q=i.e
+s=r}r=A.B("ON THE ICE",j,j,j,j,j,A.N(j,j,B.y,j,j,j,j,j,i,j,j,24,j,j,B.q,j,1.2,!0,j,-0.6,j,j,j,j,j,j),j,j,j)
+q=h.e
 q===$&&A.b()
 A.fV(A.aD(q.a.h(0,"league_id")))
 q=t.p
-r=A.an(A.a([B.a6o,B.Vm,A.b0(A.al(A.a([r,A.B("\ub300\uacbd\ub9ac\uadf8",1,B.R,k,k,k,A.N(k,k,B.F,k,k,k,k,k,j,k,k,13,k,k,B.i,k,k,!0,k,-0.6,k,k,k,k,k,k),k,k,k)],q),B.ag,B.f,B.h,0,B.t),1)],q),B.o,B.f,B.h,0,k,k)
+r=A.an(A.a([B.a6o,B.Vm,A.b0(A.al(A.a([r,A.B("\ub300\uacbd\ub9ac\uadf8",1,B.R,j,j,j,A.N(j,j,B.F,j,j,j,j,j,i,j,j,13,j,j,B.i,j,j,!0,j,-0.6,j,j,j,j,j,j),j,j,j)],q),B.ag,B.f,B.h,0,B.t),1)],q),B.o,B.f,B.h,0,j,j)
 p=A.a([],q)
-for(o=0;o<4;++o)p.push(f.$1(o))
+for(o=0;o<4;++o)p.push(e.$1(o))
 p.push(B.cs)
-p.push(e.$4$dot("\uacf5\uc9c0\uc0ac\ud56d",new A.aZT(),new A.aZU(),i.gBp()))
-p.push(e.$3("\ub274\uc2a4",new A.aZV(),new A.b_1()))
-p.push(e.$3(s,new A.b_2(),new A.b_3(i)))
-if(!i.glw())p.push(e.$3("\uc608\uce21",new A.b_4(),new A.b_5()))
-p.push(e.$3("\uc120\uc218\ub2e8",new A.b_6(),new A.b_7()))
-if(i.gcA())p.push(e.$4$dot("\ubb38\uc758\ud568",new A.b_8(),A.bkd(),i.gmg()))
-p.push(g.$4$icon$label$on$onTap(new A.aZW(),"\uc804\uad11\ud310",!1,new A.aZX(a)))
-p.push(e.$3("\uc124\uc815",new A.aZY(),new A.aZZ()))
-if(!i.gcA()){n=i.gmg()?"\ub2f5\ubcc0\uc774 \uc654\uc2b5\ub2c8\ub2e4":"\uad00\ub9ac\uc790\uc5d0\uac8c \ubb38\uc758"
-p.push(e.$4$dot(n,new A.b__(),A.bkd(),i.gmg()))}p=A.b0(A.h8(p,B.aM),1)
-n=h==null
-m=n?A.aX(B.K,B.Ck,B.m,k,k,new A.aN(B.aF,k,k,A.b6(14),k,k,B.E),k,52,k,k,k,k,52):A.V2(A.b6(14),new A.mf(h.a,52,k))
-l=n?k:h.c
-if(l==null)l="\uad00\ub9ac\uc790"
-l=A.B(l,1,B.R,k,k,k,A.N(k,k,B.y,k,k,k,k,k,j,k,k,17,k,k,B.q,k,k,!0,k,-0.6,k,k,k,k,k,k),k,k,k)
-n=n?"\uad00\ub9ac\uc790 \uacc4\uc815":h.d+" #"+h.b
-return A.aX(k,A.al(A.a([new A.a7(B.a5A,r,k),p,new A.a7(B.a5y,A.an(A.a([m,B.c7,A.b0(A.al(A.a([l,A.B(n,1,B.R,k,k,k,A.N(k,k,B.F,k,k,k,k,k,j,k,k,13,k,k,B.i,k,k,!0,k,-0.6,k,k,k,k,k,k),k,k,k)],q),B.ag,B.f,B.h,0,B.t),1),A.hP(k,k,B.a7C,k,k,new A.b_0(a,i),k,k,"\ub85c\uadf8\uc544\uc6c3")],q),B.o,B.f,B.h,0,k,k),k),new A.a7(B.a5v,A.B("\ubc84\uc804 1204.1402",k,k,k,k,k,A.N(k,k,B.b1,k,k,k,k,k,j,k,k,12,k,k,B.i,k,k,!0,k,-0.6,k,k,k,k,k,k),k,k,k),k)],q),B.D,B.f,B.h,0,B.t),B.m,B.j,k,k,k,k,k,k,k,k,280)}}
+p.push(d.$4$dot("\uacf5\uc9c0\uc0ac\ud56d",new A.aZT(),new A.aZU(),h.gBp()))
+p.push(d.$3("\ub274\uc2a4",new A.aZV(),new A.b_1()))
+p.push(d.$3(s,new A.b_2(),new A.b_3(h)))
+if(!h.glw())p.push(d.$3("\uc608\uce21",new A.b_4(),new A.b_5()))
+p.push(d.$3("\uc120\uc218\ub2e8",new A.b_6(),new A.b_7()))
+if(h.gcA())p.push(d.$4$dot("\ubb38\uc758\ud568",new A.b_8(),A.bkd(),h.gmg()))
+p.push(f.$4$icon$label$on$onTap(new A.aZW(),"\uc804\uad11\ud310",!1,new A.aZX(a)))
+if(!h.gcA()){n=h.gmg()?"\ub2f5\ubcc0\uc774 \uc654\uc2b5\ub2c8\ub2e4":"\uad00\ub9ac\uc790\uc5d0\uac8c \ubb38\uc758"
+p.push(d.$4$dot(n,new A.aZY(),A.bkd(),h.gmg()))}p=A.b0(A.h8(p,B.aM),1)
+n=d.$3("\uc124\uc815",new A.aZZ(),new A.b__())
+m=g==null
+l=m?A.aX(B.K,B.Ck,B.m,j,j,new A.aN(B.aF,j,j,A.b6(14),j,j,B.E),j,52,j,j,j,j,52):A.V2(A.b6(14),new A.mf(g.a,52,j))
+k=m?j:g.c
+if(k==null)k="\uad00\ub9ac\uc790"
+k=A.B(k,1,B.R,j,j,j,A.N(j,j,B.y,j,j,j,j,j,i,j,j,17,j,j,B.q,j,j,!0,j,-0.6,j,j,j,j,j,j),j,j,j)
+m=m?"\uad00\ub9ac\uc790 \uacc4\uc815":g.d+" #"+g.b
+return A.aX(j,A.al(A.a([new A.a7(B.a5A,r,j),p,n,new A.a7(B.a5y,A.an(A.a([l,B.c7,A.b0(A.al(A.a([k,A.B(m,1,B.R,j,j,j,A.N(j,j,B.F,j,j,j,j,j,i,j,j,13,j,j,B.i,j,j,!0,j,-0.6,j,j,j,j,j,j),j,j,j)],q),B.ag,B.f,B.h,0,B.t),1),A.hP(j,j,B.a7C,j,j,new A.b_0(a,h),j,j,"\ub85c\uadf8\uc544\uc6c3")],q),B.o,B.f,B.h,0,j,j),j),new A.a7(B.a5v,A.B("\ubc84\uc804 1204.1409",j,j,j,j,j,A.N(j,j,B.b1,j,j,j,j,j,i,j,j,12,j,j,B.i,j,j,!0,j,-0.6,j,j,j,j,j,j),j,j,j),j)],q),B.D,B.f,B.h,0,B.t),B.m,B.j,j,j,j,j,j,j,j,j,280)}}
 A.b_9.prototype={
 $5$dot$icon$label$on$onTap(a,b,c,d,e){var s=null,r=d?B.YS:s,q=b.$1(d?B.G:B.b1),p=d?B.q:B.ak
 q=A.a([q,B.Vn,A.b0(A.B(c,1,B.R,s,s,s,A.N(s,s,d?B.G:B.F,s,s,s,s,s,"Pretendard",s,s,18,s,s,p,s,s,!0,s,-0.6,s,s,s,s,s,s),s,s,s),1)],t.p)
 if(a)q.push(B.tU)
-return A.cR(!1,s,!0,A.aX(s,A.an(q,B.o,B.f,B.h,0,s,s),B.m,s,s,r,s,60,s,B.a5z,s,s,s),s,!0,s,s,s,s,s,s,s,s,e,s,s,s)},
+return A.cR(!1,s,!0,A.aX(s,A.an(q,B.o,B.f,B.h,0,s,s),B.m,s,s,r,s,52,s,B.a5z,s,s,s),s,!0,s,s,s,s,s,s,s,s,e,s,s,s)},
 $4$icon$label$on$onTap(a,b,c,d){return this.$5$dot$icon$label$on$onTap(!1,a,b,c,d)},
 $S:838}
 A.b_c.prototype={
@@ -129965,14 +129965,14 @@ A.aZX.prototype={
 $0(){return A.bks(this.a)},
 $S:0}
 A.aZY.prototype={
-$1(a){return A.fJ(B.a7d,a,null,26)},
-$S:159}
-A.aZZ.prototype={
-$1(a){return A.Tm(a,"\uc124\uc815",B.UU)},
-$S:65}
-A.b__.prototype={
 $1(a){return A.fJ(B.a7b,a,null,26)},
 $S:159}
+A.aZZ.prototype={
+$1(a){return A.fJ(B.a7d,a,null,26)},
+$S:159}
+A.b__.prototype={
+$1(a){return A.Tm(a,"\uc124\uc815",B.UU)},
+$S:65}
 A.b_0.prototype={
 $0(){var s=0,r=A.y(t.H),q=this
 var $async$$0=A.u(function(a,b){if(a===1)return A.v(b,r)
@@ -136438,7 +136438,7 @@ B.a5w=new A.Z(32,0,32,12)
 B.a5x=new A.Z(32,12,32,12)
 B.a5y=new A.Z(32,16,20,8)
 B.a5z=new A.Z(36,0,20,0)
-B.a5A=new A.Z(36,40,24,36)
+B.a5A=new A.Z(36,32,24,24)
 B.a5B=new A.Z(3,0,3,0)
 B.a5C=new A.Z(40,0,40,32)
 B.vy=new A.Z(40,0,40,48)
