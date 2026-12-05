@@ -132673,7 +132673,7 @@ if(m.a===0)m="\ud53c\ub9ac\uc5b4\ub4dc \uc885\ub8cc"
 else m=j.r.b==null?"\uc9c4\ud589 \uc911":"\uba48\ucda4"
 l=j.gpl()
 q=A.aF(A.ad(A.a([p,B.bK,A.aF(A.aV(i,A.ak(A.a([n,new A.aC(i,18,A.dV(A.z(m,i,i,i,i,i,A.H(i,i,l.a===0?B.dl:B.aC,i,i,i,i,i,h,i,i,12,i,i,B.l,i,i,!0,i,-0.6,i,i,i,i,i,i),i,i,i),i,i),i)],g),B.z,B.f,B.h,0,B.r),B.m,i,i,new A.aM(B.v,i,i,o,i,i,B.F),i,i,i,B.a5T,i,i,i),3),B.bK,A.aF(j.a4M(q[1],1),3)],g),B.z,B.f,B.h,0,i,i),4)
-p=A.aF(j.a2E(0,new A.df(B.zF,i,i,A.ad(A.a([j.ZM("\ubc84\uc800",j.gan5(),B.a8e),B.bf,j.ZM("\uace8",j.garw(),B.mW)],g),B.n,B.f,B.ao,0,i,i),i)),3)
+p=A.aF(j.a2E(0,new A.df(B.zF,i,i,A.ad(A.a([j.ZM("\ud53c\ub9ac\uc5b4\ub4dc \uc885\ub8cc",j.gan5(),B.a8e),B.bf,j.ZM("\uace8",j.garw(),B.mW)],g),B.n,B.f,B.ao,0,i,i),i)),3)
 o=A.aF(j.aAe(),3)
 n=j.gpl()
 if(n.a===0)n="\ub2e4\uc74c \ud53c\ub9ac\uc5b4\ub4dc"
@@ -133405,7 +133405,7 @@ if(o.gmp())l.push(B.ak6)
 n.push(A.dr(B.aL,new A.a5(B.a5Q,A.ad(l,B.n,B.f,B.ao,0,q,q),q),B.R,!1,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,new A.azn(a),q,q,q,q,q,q,!1,B.aF))}n.push(B.aA)
 n.push(A.z("Copyright \xa9 2026 ON THE ICE. All rights reserved.",q,q,q,q,q,A.H(q,q,B.A,q,q,q,q,q,p,q,q,12,q,q,B.i,q,q,!0,q,-0.6,q,q,q,q,q,q),q,q,q))
 n.push(B.cI)
-n.push(A.z("\ubc84\uc804 1205.1521",q,q,q,q,q,A.H(q,q,B.aQ,q,q,q,q,q,p,q,q,12,q,q,B.i,q,q,!0,q,-0.6,q,q,q,q,q,q),q,q,q))
+n.push(A.z("\ubc84\uc804 1205.1529",q,q,q,q,q,A.H(q,q,B.aQ,q,q,q,q,q,p,q,q,12,q,q,B.i,q,q,!0,q,-0.6,q,q,q,q,q,q),q,q,q))
 m.push(new A.a5(B.a5J,A.ak(n,B.n,B.f,B.h,0,B.r),q))
 return A.eG(m,B.a3)}}
 A.azq.prototype={
@@ -133480,7 +133480,7 @@ n=p?m:j.c
 if(n==null)n="\uad00\ub9ac\uc790"
 n=A.z(n,1,B.G,m,m,m,A.H(m,m,B.v,m,m,m,m,m,l,m,m,17,m,m,B.l,m,m,!0,m,-0.6,m,m,m,m,m,m),m,m,m)
 p=p?"\uad00\ub9ac\uc790 \uacc4\uc815":j.d+" #"+j.b
-return A.aV(m,A.ak(A.a([new A.a5(B.a6L,e,m),s,q,new A.a5(B.a6H,A.ad(A.a([o,B.bK,A.aF(A.ak(A.a([n,A.z(p,1,B.G,m,m,m,A.H(m,m,B.A,m,m,m,m,m,l,m,m,13,m,m,B.i,m,m,!0,m,-0.6,m,m,m,m,m,m),m,m,m)],d),B.aa,B.f,B.h,0,B.r),1),A.fU(m,m,B.a8U,m,m,new A.b2j(a,k),m,m,"\ub85c\uadf8\uc544\uc6c3")],d),B.n,B.f,B.h,0,m,m),m),new A.a5(B.a6E,A.z("\ubc84\uc804 1205.1521",m,m,m,m,m,A.H(m,m,B.aQ,m,m,m,m,m,l,m,m,12,m,m,B.i,m,m,!0,m,-0.6,m,m,m,m,m,m),m,m,m),m)],d),B.z,B.f,B.h,0,B.r),B.m,B.j,m,m,m,m,m,m,m,m,280)}}
+return A.aV(m,A.ak(A.a([new A.a5(B.a6L,e,m),s,q,new A.a5(B.a6H,A.ad(A.a([o,B.bK,A.aF(A.ak(A.a([n,A.z(p,1,B.G,m,m,m,A.H(m,m,B.A,m,m,m,m,m,l,m,m,13,m,m,B.i,m,m,!0,m,-0.6,m,m,m,m,m,m),m,m,m)],d),B.aa,B.f,B.h,0,B.r),1),A.fU(m,m,B.a8U,m,m,new A.b2j(a,k),m,m,"\ub85c\uadf8\uc544\uc6c3")],d),B.n,B.f,B.h,0,m,m),m),new A.a5(B.a6E,A.z("\ubc84\uc804 1205.1529",m,m,m,m,m,A.H(m,m,B.aQ,m,m,m,m,m,l,m,m,12,m,m,B.i,m,m,!0,m,-0.6,m,m,m,m,m,m),m,m,m),m)],d),B.z,B.f,B.h,0,B.r),B.m,B.j,m,m,m,m,m,m,m,m,280)}}
 A.b2k.prototype={
 $5$dot$icon$label$on$onTap(a,b,c,d,e){var s=null,r=d?B.ZP:s,q=b.$1(d?B.H:B.aQ),p=d?B.l:B.am
 q=A.a([q,B.W3,A.aF(A.z(c,1,B.G,s,s,s,A.H(s,s,d?B.H:B.A,s,s,s,s,s,"Pretendard",s,s,18,s,s,p,s,s,!0,s,-0.6,s,s,s,s,s,s),s,s,s),1)],t.p)
