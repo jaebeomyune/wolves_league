@@ -129781,11 +129781,9 @@ lL(a){return this.c.$1(a)}}
 A.abD.prototype={
 G(a){var s,r,q,p,o,n=this,m=null,l=a.aa(t.G).f,k=l.gcf()?m:l.gj2(),j=l.fx,i=l.fy,h=l.gjB()
 if(A.a8(a,B.ad,t.l).w.a.a>=1000){s=t.p
-r=A.a([new A.Of(n.aFg(l),m),B.hV],s)
+r=A.a([new A.Of(n.aFg(l),m),B.hV,A.af(A.a([A.aF(n.a2L(a,l,m),1),B.W4,A.aF(n.a2L(a,l,"#news"),1)],s),B.aa,B.f,B.h,0,m,m),B.hV],s)
 if(h)r.push(n.a20(a,l))
 else r.push(A.af(A.a([A.aF(n.a20(a,l),3),B.W4,A.aF(n.a1g(l,620),2)],s),B.aa,B.f,B.h,0,m,m))
-r.push(B.hV)
-r.push(A.af(A.a([A.aF(n.a2L(a,l,m),1),B.W4,A.aF(n.a2L(a,l,"#news"),1)],s),B.aa,B.f,B.h,0,m,m))
 return A.eG(r,B.hr)}s=h?0:16
 r=t.p
 q=A.a([],r)
@@ -133429,7 +133427,7 @@ if(o.gmp())l.push(B.ak7)
 n.push(A.dr(B.aL,new A.a5(B.a5Q,A.af(l,B.n,B.f,B.as,0,q,q),q),B.R,!1,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,new A.azn(a),q,q,q,q,q,q,!1,B.aF))}n.push(B.aA)
 n.push(A.z("Copyright \xa9 2026 ON THE ICE. All rights reserved.",q,q,q,q,q,A.H(q,q,B.A,q,q,q,q,q,p,q,q,12,q,q,B.i,q,q,!0,q,-0.6,q,q,q,q,q,q),q,q,q))
 n.push(B.cI)
-n.push(A.z("\ubc84\uc804 1205.1616",q,q,q,q,q,A.H(q,q,B.aQ,q,q,q,q,q,p,q,q,12,q,q,B.i,q,q,!0,q,-0.6,q,q,q,q,q,q),q,q,q))
+n.push(A.z("\ubc84\uc804 1207.0949",q,q,q,q,q,A.H(q,q,B.aQ,q,q,q,q,q,p,q,q,12,q,q,B.i,q,q,!0,q,-0.6,q,q,q,q,q,q),q,q,q))
 m.push(new A.a5(B.a5J,A.ak(n,B.n,B.f,B.h,0,B.r),q))
 return A.eG(m,B.a3)}}
 A.azq.prototype={
@@ -133504,7 +133502,7 @@ n=p?m:j.c
 if(n==null)n="\uad00\ub9ac\uc790"
 n=A.z(n,1,B.G,m,m,m,A.H(m,m,B.v,m,m,m,m,m,l,m,m,17,m,m,B.k,m,m,!0,m,-0.6,m,m,m,m,m,m),m,m,m)
 p=p?"\uad00\ub9ac\uc790 \uacc4\uc815":j.d+" #"+j.b
-return A.aV(m,A.ak(A.a([new A.a5(B.a6M,e,m),s,q,new A.a5(B.a6I,A.af(A.a([o,B.bK,A.aF(A.ak(A.a([n,A.z(p,1,B.G,m,m,m,A.H(m,m,B.A,m,m,m,m,m,l,m,m,13,m,m,B.i,m,m,!0,m,-0.6,m,m,m,m,m,m),m,m,m)],d),B.aa,B.f,B.h,0,B.r),1),A.fV(m,m,B.a8V,m,m,new A.b2m(a,k),m,m,"\ub85c\uadf8\uc544\uc6c3")],d),B.n,B.f,B.h,0,m,m),m),new A.a5(B.a6F,A.z("\ubc84\uc804 1205.1616",m,m,m,m,m,A.H(m,m,B.aQ,m,m,m,m,m,l,m,m,12,m,m,B.i,m,m,!0,m,-0.6,m,m,m,m,m,m),m,m,m),m)],d),B.z,B.f,B.h,0,B.r),B.m,B.j,m,m,m,m,m,m,m,m,280)}}
+return A.aV(m,A.ak(A.a([new A.a5(B.a6M,e,m),s,q,new A.a5(B.a6I,A.af(A.a([o,B.bK,A.aF(A.ak(A.a([n,A.z(p,1,B.G,m,m,m,A.H(m,m,B.A,m,m,m,m,m,l,m,m,13,m,m,B.i,m,m,!0,m,-0.6,m,m,m,m,m,m),m,m,m)],d),B.aa,B.f,B.h,0,B.r),1),A.fV(m,m,B.a8V,m,m,new A.b2m(a,k),m,m,"\ub85c\uadf8\uc544\uc6c3")],d),B.n,B.f,B.h,0,m,m),m),new A.a5(B.a6F,A.z("\ubc84\uc804 1207.0949",m,m,m,m,m,A.H(m,m,B.aQ,m,m,m,m,m,l,m,m,12,m,m,B.i,m,m,!0,m,-0.6,m,m,m,m,m,m),m,m,m),m)],d),B.z,B.f,B.h,0,B.r),B.m,B.j,m,m,m,m,m,m,m,m,280)}}
 A.b2n.prototype={
 $5$dot$icon$label$on$onTap(a,b,c,d,e){var s=null,r=d?B.ZP:s,q=b.$1(d?B.H:B.aQ),p=d?B.k:B.am
 q=A.a([q,B.W3,A.aF(A.z(c,1,B.G,s,s,s,A.H(s,s,d?B.H:B.A,s,s,s,s,s,"Pretendard",s,s,18,s,s,p,s,s,!0,s,-0.6,s,s,s,s,s,s),s,s,s),1)],t.p)
