@@ -40026,7 +40026,9 @@ b8=J.ha(B.R.gar(new Uint8Array(A.cx(c4.a))))
 c4.a=A.a([],c1)
 c4.b=!0
 return J.dr(B.aW.gar(b8))},
-bJR(){return v.G.window.location.reload()}},B={}
+bJR(){var s=v.G
+s.window.history.replaceState(null,"","#/home")
+s.window.location.reload()}},B={}
 var w=[A,J,B]
 var $={}
 A.UU.prototype={
@@ -134258,7 +134260,7 @@ if(o.gmt())l.push(B.akr)
 n.push(A.df(B.aE,new A.a5(B.a61,A.af(l,B.n,B.f,B.an,0,q,q),q),B.O,!1,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,new A.azI(a),q,q,q,q,q,q,!1,B.aA))}n.push(B.aC)
 n.push(A.y("Copyright \xa9 2026 ON THE ICE. All rights reserved.",q,q,q,q,q,A.F(q,q,B.A,q,q,q,q,q,p,q,q,12,q,q,B.i,q,q,!0,q,-0.6,q,q,q,q,q,q),q,q,q))
 n.push(B.cz)
-n.push(A.y("\ubc84\uc804 1208.1540",q,q,q,q,q,A.F(q,q,B.b0,q,q,q,q,q,p,q,q,12,q,q,B.i,q,q,!0,q,-0.6,q,q,q,q,q,q),q,q,q))
+n.push(A.y("\ubc84\uc804 1208.1551",q,q,q,q,q,A.F(q,q,B.b0,q,q,q,q,q,p,q,q,12,q,q,B.i,q,q,!0,q,-0.6,q,q,q,q,q,q),q,q,q))
 m.push(new A.a5(B.a5V,A.aj(n,B.n,B.f,B.h,0,B.r),q))
 return A.ez(m,B.a2,!1)}}
 A.azL.prototype={
@@ -134336,7 +134338,7 @@ n=p?m:j.c
 if(n==null)n="\uad00\ub9ac\uc790"
 n=A.y(n,1,B.G,m,m,m,A.F(m,m,B.v,m,m,m,m,m,l,m,m,17,m,m,B.k,m,m,!0,m,-0.6,m,m,m,m,m,m),m,m,m)
 p=p?"\uad00\ub9ac\uc790 \uacc4\uc815":j.d+" #"+j.b
-return A.aQ(m,A.aj(A.a([e,s,q,new A.a5(B.a6U,A.af(A.a([o,B.bH,A.ay(A.aj(A.a([n,A.y(p,1,B.G,m,m,m,A.F(m,m,B.A,m,m,m,m,m,l,m,m,13,m,m,B.i,m,m,!0,m,-0.6,m,m,m,m,m,m),m,m,m)],d),B.ab,B.f,B.h,0,B.r),1),A.hi(m,m,B.a96,m,m,new A.b3k(a,k),m,m,"\ub85c\uadf8\uc544\uc6c3")],d),B.n,B.f,B.h,0,m,m),m),new A.a5(B.a6R,A.y("\ubc84\uc804 1208.1540",m,m,m,m,m,A.F(m,m,B.b0,m,m,m,m,m,l,m,m,12,m,m,B.i,m,m,!0,m,-0.6,m,m,m,m,m,m),m,m,m),m)],d),B.z,B.f,B.h,0,B.r),B.l,B.j,m,m,m,m,m,m,m,m,280)}}
+return A.aQ(m,A.aj(A.a([e,s,q,new A.a5(B.a6U,A.af(A.a([o,B.bH,A.ay(A.aj(A.a([n,A.y(p,1,B.G,m,m,m,A.F(m,m,B.A,m,m,m,m,m,l,m,m,13,m,m,B.i,m,m,!0,m,-0.6,m,m,m,m,m,m),m,m,m)],d),B.ab,B.f,B.h,0,B.r),1),A.hi(m,m,B.a96,m,m,new A.b3k(a,k),m,m,"\ub85c\uadf8\uc544\uc6c3")],d),B.n,B.f,B.h,0,m,m),m),new A.a5(B.a6R,A.y("\ubc84\uc804 1208.1551",m,m,m,m,m,A.F(m,m,B.b0,m,m,m,m,m,l,m,m,12,m,m,B.i,m,m,!0,m,-0.6,m,m,m,m,m,m),m,m,m),m)],d),B.z,B.f,B.h,0,B.r),B.l,B.j,m,m,m,m,m,m,m,m,280)}}
 A.b3l.prototype={
 $5$dot$icon$label$on$onTap(a,b,c,d,e){var s=null,r=d?B.a_0:s,q=b.$1(d?B.I:B.b0),p=d?B.k:B.ai
 q=A.a([q,B.We,A.ay(A.y(c,1,B.G,s,s,s,A.F(s,s,d?B.I:B.A,s,s,s,s,s,"Pretendard",s,s,18,s,s,p,s,s,!0,s,-0.6,s,s,s,s,s,s),s,s,s),1)],t.p)
