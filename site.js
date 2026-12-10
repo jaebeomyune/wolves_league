@@ -231,7 +231,7 @@ const PAGES = {
           <table><thead><tr><th></th><th class="l">팀</th><th>경기</th><th class="hide-s">승</th><th class="hide-s">무</th><th class="hide-s">패</th><th>득실</th><th>승점</th></tr></thead><tbody id="stBody"></tbody></table></div>
       </div></section>
       <section>
-        <div class="sh"><div><h2>선수 기록</h2><div class="sub">위에서 10명</div></div>
+        <div class="sh"><div><h2>선수 기록</h2><div class="sub">TOP 10</div></div>
           <div class="ctrl"><span class="tabs" id="psDiv"></span><span class="tabs" id="psKind"></span><a class="more" href="${link('stats')}">전체 기록</a></div></div>
         <div class="card panel"><table><thead><tr><th></th><th class="l">선수</th><th class="l hide-s">팀</th><th class="hide-s">경기</th><th>골</th><th>어시</th><th>포인트</th></tr></thead><tbody id="psBody"></tbody></table></div>
       </section>
@@ -253,7 +253,9 @@ const PAGES = {
       divTabs($('psDiv'), psDiv, (v) => { psDiv = v; drawPs(); });
       tabs($('psKind'), [['pts', '포인트'], ['g', '골'], ['a', '어시']], psKind, (v) => { psKind = v; drawPs(); });
       const list = sortStats(pstats(psDiv).filter((s) => s.pts > 0), psKind).slice(0, 10);
-      $('psBody').innerHTML = statRows(list, psKind, false) || '<tr><td colspan="7" class="empty">아직 기록이 없습니다.</td></tr>';
+      // 늘 10줄: 빈 자리는 - (앱 리그 TOP 5와 같음)
+      const blank = '<tr style="height:52px"><td class="rk" style="color:var(--grayLight)">-</td><td class="l" style="color:var(--grayLight)">-</td><td class="l hide-s" style="color:var(--grayLight)">-</td>' + '<td class="hide-s" style="color:var(--grayLight)">-</td>' + '<td style="color:var(--grayLight)">-</td>'.repeat(3) + '</tr>';
+      $('psBody').innerHTML = statRows(list, psKind, false) + blank.repeat(10 - list.length);
     };
     drawSt(); drawPs();
     newsCards($('newsList'), 3);
