@@ -159,7 +159,7 @@ function frame(page) {
       <button class="menu" id="menuBtn" aria-label="메뉴"><span></span></button>
     </div></header>`);
   document.body.insertAdjacentHTML('beforeend', `<footer><div class="wrap">
-    <div><b>ON THE ICE</b>스포츠 리그 플랫폼 · 대경리그 운영</div>
+    <div><b>ON THE ICE</b>스포츠 리그 플랫폼</div>
     <div class="links"><a href="${link('')}#join">리그 모집</a><a target="_blank" href="${APP}">로그인</a><span>개인정보처리방침 (준비 중)</span></div>
   </div></footer>`);
   $('menuBtn').onclick = () => $('nav').classList.toggle('open');
