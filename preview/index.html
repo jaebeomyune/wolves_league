@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ON THE ICE 홈페이지 (초안)</title>
+<link rel="icon" href="/favicon.png">
+<!--
+  새 홈페이지 초안 (2026-12-10). 지금 웹(/)은 그대로 두고 따로 만듦.
+  PC 웹 오른쪽 아래 '수정중' 버튼(최고관리자만)으로 들어옴. 데이터는 지금 앱과 같은 Firestore를
+  앱의 로그인 상태(같은 주소라 공유)로 읽음. 정식으로 열 때는 공개용 데이터로 바꿔야 함.
+-->
+<style>
+@font-face { font-family: P; src: url(/assets/assets/fonts/Pretendard-Regular.otf); font-weight: 400; }
+@font-face { font-family: P; src: url(/assets/assets/fonts/Pretendard-Medium.otf); font-weight: 500; }
+@font-face { font-family: P; src: url(/assets/assets/fonts/Pretendard-Bold.otf); font-weight: 700; }
+:root {
+  --primary: #4458EB; --primaryDark: #2A3A9C; --primaryLighter: #E6F1FF;
+  --black: #1E293B; --grayDark: #404F68; --gray: #718096; --grayLight: #ABB7CD; --grayLighter: #DDE2EC;
+  --bg: #F6F8FD; --bgDark: #E5EAF4; --white: #fff; --success: #3AC990; --successLight: #E2F7ED; --successDark: #007D51;
+  --danger: #F25858; --shadow: 0 2px 12px rgba(30, 41, 59, .06);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { font-family: P, -apple-system, sans-serif; color: var(--black); background: var(--bg); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+/* 미리보기 띠 */
+.draft { background: var(--black); color: #fff; font-size: 13px; text-align: center; padding: 8px 16px; }
+.draft b { color: #FFC700; font-weight: 700; margin-right: 8px; }
+
+/* 머리 */
+header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--grayLighter); }
+header .wrap { display: flex; align-items: center; height: 72px; gap: 40px; }
+.logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+.logo img { width: 30px; height: 30px; }
+nav { display: flex; gap: 28px; flex: 1; }
+nav a { font-size: 16px; font-weight: 500; color: var(--grayDark); white-space: nowrap; }
+nav a:hover { color: var(--primary); }
+.btn { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 22px; border-radius: 12px; font-size: 15px; font-weight: 700; white-space: nowrap; }
+.btn.blue { background: var(--primary); color: #fff; }
+.btn.line { background: #fff; color: var(--primary); box-shadow: inset 0 0 0 1.5px var(--primary); }
+.btn.big { height: 54px; padding: 0 28px; font-size: 17px; border-radius: 14px; }
+
+/* 첫 화면 */
+.hero { background: #fff; padding: 72px 0 64px; }
+.hero .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; }
+.eyebrow { color: var(--primary); font-weight: 700; font-size: 15px; margin-bottom: 14px; }
+.hero h1 { font-size: 46px; line-height: 1.25; font-weight: 700; letter-spacing: -.02em; }
+.hero p { margin-top: 18px; font-size: 18px; color: var(--gray); }
+.hero .btns { display: flex; gap: 12px; margin-top: 32px; }
+.nums { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.num { background: var(--bg); border-radius: 20px; padding: 24px 26px; }
+.num .v { font-size: 36px; font-weight: 700; }
+.num .l { color: var(--gray); font-size: 15px; margin-top: 2px; }
+
+/* 리그 고르기 */
+.leagues { display: flex; gap: 12px; padding: 32px 0 8px; flex-wrap: wrap; }
+.lg { display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 16px; padding: 14px 20px; box-shadow: var(--shadow); font-weight: 700; }
+.lg small { color: var(--gray); font-weight: 500; font-size: 14px; }
+.lg.on { box-shadow: inset 0 0 0 2px var(--primary), var(--shadow); color: var(--primary); }
+.lg.wait { background: transparent; box-shadow: inset 0 0 0 1.5px dashed; border: 1.5px dashed var(--grayLight); box-shadow: none; color: var(--gray); font-weight: 500; }
+
+/* 구역 */
+section { padding: 40px 0; }
+.sh { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 18px; gap: 16px; }
+.sh h2 { font-size: 28px; font-weight: 700; letter-spacing: -.01em; }
+.sh .sub { color: var(--gray); font-size: 15px; margin-top: 4px; }
+.more { color: var(--primary); font-weight: 700; font-size: 15px; white-space: nowrap; }
+.card { background: #fff; border-radius: 20px; box-shadow: var(--shadow); }
+.league-title { display: flex; align-items: center; gap: 16px; padding-top: 24px; }
+.league-title h2 { font-size: 34px; }
+.league-title .tag { background: var(--primaryLighter); color: var(--primary); font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 8px; }
+.league-title .sub { color: var(--gray); }
+
+/* 탭 */
+.tabs { display: inline-flex; background: var(--bgDark); border-radius: 12px; padding: 4px; gap: 2px; }
+.tabs button { height: 38px; padding: 0 18px; border-radius: 9px; font-weight: 500; color: var(--gray); font-size: 15px; }
+.tabs button.on { background: #fff; color: var(--black); font-weight: 700; box-shadow: var(--shadow); }
+
+/* 경기 결과 카드 */
+.results { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.game { padding: 20px; }
+.game .top { display: flex; justify-content: space-between; color: var(--gray); font-size: 13px; margin-bottom: 14px; }
+.div { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--primaryLighter); color: var(--primary); }
+.div.d2 { background: var(--successLight); color: var(--successDark); }
+.side { display: flex; align-items: center; gap: 10px; padding: 5px 0; }
+.side .n { flex: 1; font-weight: 500; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.side .s { font-size: 22px; font-weight: 700; min-width: 24px; text-align: right; }
+.side.lose .n, .side.lose .s { color: var(--grayLight); }
+.em { flex: none; border-radius: 50%; background: var(--bg); display: flex; align-items: center; justify-content: center; overflow: hidden; font-weight: 700; color: var(--primary); }
+.em img { width: 76%; height: 76%; }
+
+/* 두 칸 */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.panel { padding: 24px 28px; }
+.panel h3 { font-size: 20px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+
+/* 다가오는 경기 */
+.up { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-top: 1px solid var(--grayLighter); }
+.up:first-of-type { border-top: 0; }
+.up .d { width: 92px; flex: none; }
+.up .d b { display: block; font-size: 16px; }
+.up .d span { color: var(--gray); font-size: 13px; }
+.up .vs { flex: 1; display: flex; align-items: center; gap: 10px; font-weight: 500; min-width: 0; }
+.up .vs i { font-style: normal; color: var(--grayLight); font-size: 13px; }
+.up .vs span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.up .pl { color: var(--gray); font-size: 13px; white-space: nowrap; }
+
+/* 표 */
+table { width: 100%; border-collapse: collapse; }
+th { color: var(--gray); font-weight: 500; font-size: 13px; text-align: center; padding: 8px 4px; }
+td { text-align: center; padding: 11px 4px; border-top: 1px solid var(--grayLighter); font-size: 15px; }
+th.l, td.l { text-align: left; }
+td.rk { width: 36px; font-weight: 700; color: var(--gray); }
+td.rk.first { color: var(--primary); }
+td.pts { font-weight: 700; color: var(--primary); font-size: 17px; }
+.tm { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.pn small { color: var(--gray); font-weight: 400; font-size: 13px; margin-left: 6px; }
+td.big { font-weight: 700; font-size: 17px; }
+.ctrl { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* 뉴스 */
+.news { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.nw { overflow: hidden; display: flex; flex-direction: column; }
+.nw .ph { aspect-ratio: 16 / 9; background: var(--bgDark) center / cover no-repeat; }
+.nw .tx { padding: 18px 22px 22px; }
+.nw h4 { font-size: 17px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.nw p { color: var(--gray); font-size: 14px; margin-top: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.nw .dt { color: var(--grayLight); font-size: 13px; margin-top: 10px; }
+.empty { color: var(--gray); text-align: center; padding: 40px 0; }
+
+/* 리그 모집 */
+.join { background: #fff; padding: 72px 0; margin-top: 40px; }
+.feat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
+.feat div { background: var(--bg); border-radius: 20px; padding: 24px; }
+.feat b { display: block; font-size: 17px; margin-bottom: 6px; }
+.feat span { color: var(--gray); font-size: 14px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; counter-reset: s; }
+.steps div { padding: 20px 0 0; border-top: 3px solid var(--grayLighter); }
+.steps div:first-child { border-color: var(--primary); }
+.steps div::before { counter-increment: s; content: counter(s); display: block; color: var(--primary); font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.steps b { display: block; font-size: 17px; }
+.steps span { color: var(--gray); font-size: 14px; }
+.form { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; max-width: 760px; }
+.form label { display: block; font-size: 14px; font-weight: 500; color: var(--grayDark); margin-bottom: 6px; }
+.form input, .form select { width: 100%; height: 50px; border: 1.5px solid var(--grayLighter); border-radius: 12px; padding: 0 16px; font: inherit; font-size: 16px; background: #fff; color: var(--black); }
+.form input:focus, .form select:focus { outline: 0; border-color: var(--primary); }
+.form .full { grid-column: 1 / -1; }
+.form .agree { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--grayDark); }
+.form .agree input { width: 18px; height: 18px; }
+
+/* 문의·바닥 */
+footer { padding: 48px 0 64px; color: var(--gray); font-size: 14px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+footer b { color: var(--black); font-size: 16px; display: block; margin-bottom: 6px; }
+footer .links { display: flex; gap: 20px; }
+
+/* 로그인 안 됨 */
+.gate { min-height: 70vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; color: var(--gray); }
+.gate b { color: var(--black); font-size: 20px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="draft"><b>초안</b>새 홈페이지 미리보기 · 최고관리자만 보임 · 지금 사이트(ontheice.co.kr)에는 반영되지 않음</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="/assets/assets/figma/logo_ring.svg" alt="">ON THE ICE</a>
+    <nav>
+      <a href="#league">리그</a>
+      <a href="#results">경기 결과</a>
+      <a href="#schedule">일정</a>
+      <a href="#standings">순위</a>
+      <a href="#stats">기록</a>
+      <a href="#news">뉴스</a>
+      <a href="#events">이벤트</a>
+      <a href="#join">리그 모집</a>
+    </nav>
+    <a class="btn blue" href="/">로그인</a>
+  </div>
+</header>
+
+<div id="gate" class="gate">
+  <b>불러오는 중</b>
+</div>
+
+<main id="main" hidden>
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">아마추어 아이스하키 리그 플랫폼</div>
+        <h1>경기 기록과 순위,<br>선수 기록을 한곳에서.</h1>
+        <p>리그는 경기 기록만 넣고, 선수와 가족·팬은 어디서든 결과를 봅니다.<br>순위와 개인 기록은 자동으로 정리됩니다.</p>
+        <div class="btns">
+          <a class="btn blue big" href="#league">대경리그 보기</a>
+          <a class="btn line big" href="#join">리그 운영 신청</a>
+        </div>
+      </div>
+      <div class="nums">
+        <div class="num"><div class="v" id="nLeagues">1</div><div class="l">참여 리그</div></div>
+        <div class="num"><div class="v" id="nTeams">-</div><div class="l">참여 팀</div></div>
+        <div class="num"><div class="v" id="nPlayers">-</div><div class="l">등록 선수</div></div>
+        <div class="num"><div class="v" id="nGames">-</div><div class="l">기록된 경기</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="leagues">
+      <div class="lg on">대경리그 <small>대구</small></div>
+      <a class="lg wait" href="#join">리그 모집 중</a>
+    </div>
+
+    <div class="league-title" id="league">
+      <h2>대경리그</h2>
+      <span class="tag">2026 시즌</span>
+      <span class="sub" id="leagueSub"></span>
+    </div>
+
+    <section id="results">
+      <div class="sh"><div><h2>최근 경기 결과</h2></div><a class="more" href="/#/schedule">전체 일정</a></div>
+      <div class="results" id="resultList"></div>
+    </section>
+
+    <section id="schedule" style="padding-top:0">
+      <div class="two">
+        <div class="card panel">
+          <h3>다가오는 경기</h3>
+          <div id="upList"></div>
+        </div>
+        <div class="card panel" id="standings">
+          <h3>순위 <span class="tabs" id="stDiv"></span></h3>
+          <table>
+            <thead><tr><th></th><th class="l">팀</th><th>경기</th><th>승</th><th>무</th><th>패</th><th>득실</th><th>승점</th></tr></thead>
+            <tbody id="stBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="stats">
+      <div class="sh">
+        <div><h2>선수 기록</h2><div class="sub">종료된 경기 기준, 위에서 10명</div></div>
+        <div class="ctrl"><span class="tabs" id="psDiv"></span><span class="tabs" id="psKind"></span></div>
+      </div>
+      <div class="card panel">
+        <table>
+          <thead><tr><th></th><th class="l">선수</th><th class="l">팀</th><th>경기</th><th>골</th><th>어시</th><th>포인트</th></tr></thead>
+          <tbody id="psBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="news">
+      <div class="sh"><div><h2>리그 소식</h2></div><a class="more" href="/#/news">전체 뉴스</a></div>
+      <div class="news" id="newsList"></div>
+    </section>
+
+    <section id="events">
+      <div class="sh"><div><h2>이벤트</h2></div></div>
+      <div class="card empty">시즌 이벤트는 준비 중입니다.</div>
+    </section>
+  </div>
+
+  <div class="join" id="join">
+    <div class="wrap">
+      <div class="eyebrow">리그 모집</div>
+      <h2 style="font-size:34px">우리 리그도 ON THE ICE로</h2>
+      <p style="color:var(--gray);font-size:17px;margin-top:10px">아마추어 리그와 팀이면 어디든 신청할 수 있습니다. 승인 후 리그 페이지와 선수 계정을 만들어 드립니다.</p>
+      <div class="feat">
+        <div><b>자동 순위·기록</b><span>경기 기록만 넣으면 팀 순위와 선수별 골·어시스트가 바로 정리됩니다.</span></div>
+        <div><b>선수 개인 계정</b><span>선수마다 내 기록을 보고, 팀 게시판에서 이야기합니다.</span></div>
+        <div><b>경기 예측</b><span>경기 전 결과와 득점자를 맞히는 예측으로 리그가 더 재밌어집니다.</span></div>
+        <div><b>전광판·기록지</b><span>태블릿 전광판으로 경기를 진행하고 기록지를 그대로 남깁니다.</span></div>
+      </div>
+      <div class="steps">
+        <div><b>참가 신청</b><span>리그 또는 팀 대표가 아래 양식으로 신청</span></div>
+        <div><b>승인·자료 요청</b><span>ON THE ICE가 확인하고 팀원 명단을 요청</span></div>
+        <div><b>명단 등록</b><span>이름·등번호를 등록하고 선수 계정 발급</span></div>
+        <div><b>운영 시작</b><span>일정·결과·순위가 홈페이지와 앱에 공개</span></div>
+      </div>
+      <form class="form" id="joinForm">
+        <div><label>신청 구분</label><select><option>리그 운영</option><option>팀 참가 (기존 리그)</option></select></div>
+        <div><label>리그 또는 팀 이름</label><input placeholder="예: 대경리그, 울브스"></div>
+        <div><label>지역·링크장</label><input placeholder="예: 대구실내빙상장"></div>
+        <div><label>팀 수 / 선수 수</label><input placeholder="예: 5팀 / 120명"></div>
+        <div><label>대표자 이름</label><input></div>
+        <div><label>대표자 연락처</label><input placeholder="휴대폰 또는 이메일"></div>
+        <label class="agree full"><input type="checkbox"> 신청 확인을 위한 개인정보(이름·연락처) 수집에 동의합니다.</label>
+        <div class="full"><button class="btn blue big" type="submit">참가 신청</button></div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>ON THE ICE</b>아마추어 아이스하키 리그 플랫폼 · 대경리그 운영</div>
+    <div class="links"><a href="/#/inquiry">문의</a><a href="#" onclick="return false">개인정보처리방침 (준비 중)</a></div>
+  </div>
+</footer>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js';
+import { getAuth, onAuthStateChanged, connectAuthEmulator, signInWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js';
+import { getFirestore, connectFirestoreEmulator, doc, getDoc, collection, query, orderBy, limit, getDocs } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js';
+
+// 앱과 같은 설정 → 같은 주소라 앱에서 로그인한 상태를 그대로 씀
+const app = initializeApp({
+  apiKey: 'AIzaSyCaZ2XVZztkgnqly98ua3ul9Utoy26iD3o',
+  appId: '1:969420091528:web:8b2335c89923170d8eaf3d',
+  messagingSenderId: '969420091528',
+  projectId: 'wolves-league',
+  authDomain: 'wolves-league.firebaseapp.com',
+  storageBucket: 'wolves-league.firebasestorage.app',
+});
+const auth = getAuth(app), db = getFirestore(app);
+// 내 맥 미리보기(127.0.0.1): 앱의 EMU 빌드처럼 로컬 에뮬레이터(백업 데이터)에 붙음, ?emu=이메일이면 그 계정으로 로그인
+if (location.hostname === '127.0.0.1') {
+  connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
+  connectFirestoreEmulator(db, '127.0.0.1', 8080);
+  const emu = new URLSearchParams(location.search).get('emu');
+  if (emu) signInWithEmailAndPassword(auth, emu, 'emu-pass').catch(console.error);
+}
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+const US = '울브스', D2 = ' D2';
+const EMBLEM = { '울브스': 'wolves', '아이스피닉스': 'phoenix', '블랙나이츠': 'knights', '유니언이글스': 'eagles', '레드데빌스': 'devils' };
+const club = (t) => t.endsWith(D2) ? t.slice(0, -D2.length) : t;
+const emblem = (t, size = 36) => {
+  const k = EMBLEM[club(t)];
+  const inner = k ? `<img src="/assets/assets/teams/${k}.svg" alt="">` : esc(t[0] || '');
+  return `<span class="em" style="width:${size}px;height:${size}px;font-size:${size * .42}px">${inner}</span>`;
+};
+const WD = ['일', '월', '화', '수', '목', '금', '토'];
+const md = (d) => { const x = new Date(d + 'T00:00:00'); return `${x.getMonth() + 1}/${x.getDate()} (${WD[x.getDay()]})`; };
+
+function gate(msg) {
+  $('gate').innerHTML = `<b>${msg}</b><span>PC 웹에서 최고관리자로 로그인한 뒤 '수정중' 버튼으로 들어오세요.</span><a class="btn blue" href="/">로그인하러 가기</a>`;
+}
+
+onAuthStateChanged(auth, async (u) => {
+  // 최고관리자만 (선수 계정은 @ontheice.app)
+  if (!u) return gate('최고관리자만 볼 수 있는 초안입니다');
+  if ((u.email || '').endsWith('@ontheice.app')) return gate('준비 중인 페이지입니다');
+  try {
+    const snap = await getDoc(doc(db, 'league/main'));
+    render(snap.data());
+    $('gate').hidden = true;
+    $('main').hidden = false;
+    loadNews();
+  } catch (e) {
+    gate('기록을 불러오지 못했습니다');
+    console.error(e);
+  }
+});
+
+/* ---------- 기록 계산 (앱 models.dart와 같은 규칙) ---------- */
+function parse(m) {
+  const div2 = m.div2 || [];
+  const players = (m.players || []).map((p) => ({ ...p, team: p.team || US, also: p.also || [] }));
+  const games = (m.matches || []).map((g) => {
+    let hx = +g.hx || 0, ax = +g.ax || 0;
+    if (!('hx' in g)) {
+      if (g.home === US) ax = +g.opp || 0;
+      else if (g.away === US) hx = +g.opp || 0;
+      else { hx = +g.hs || 0; ax = +g.as || 0; }
+    }
+    const ev = (g.ev || []).map((e) => ({ ...e, t: e.t || US }));
+    const h = ev.filter((e) => e.t === g.home).length + hx, a = ev.filter((e) => e.t === g.away).length + ax;
+    return { ...g, ev, h, a, att: g.att || {}, pen: g.pen || [] };
+  });
+  const divOf = (t) => div2.includes(t) ? 2 : 1;
+  return { teams: m.teams || [], div2, players, games, divOf };
+}
+
+function standings(L, div) {
+  const rows = new Map(L.teams.filter((t) => L.divOf(t) === div).map((t) => [t, { t, g: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 }]));
+  for (const g of L.games.filter((g) => g.done)) {
+    const h = rows.get(g.home), a = rows.get(g.away);
+    if (!h || !a) continue;
+    h.g++; a.g++; h.gf += g.h; h.ga += g.a; a.gf += g.a; a.ga += g.h;
+    if (g.h > g.a) { h.w++; a.l++; h.pts += 3; } else if (g.h < g.a) { a.w++; h.l++; a.pts += 3; } else { h.d++; a.d++; h.pts++; a.pts++; }
+  }
+  const list = [...rows.values()].sort((x, y) => y.pts - x.pts || (y.gf - y.ga) - (x.gf - x.ga) || y.gf - x.gf || x.t.localeCompare(y.t));
+  const rk = [];
+  list.forEach((r, i) => { const b = list[i - 1]; rk.push(b && r.pts === b.pts && r.gf - r.ga === b.gf - b.ga && r.gf === b.gf ? rk[i - 1] : i + 1); });
+  return list.map((r, i) => ({ ...r, rk: rk[i] }));
+}
+
+function pstats(L, div) {
+  const r = new Map(L.players.map((p) => [p.id, { p, g: 0, a: 0, gp: 0, team: null }]));
+  for (const g of L.games) {
+    if (L.divOf(g.home) !== div) continue;
+    for (const e of g.ev) {
+      const s = r.get(e.s); if (s) { s.g++; s.team ??= e.t; }
+      if (e.a != null) { const x = r.get(e.a); if (x) { x.a++; x.team ??= e.t; } }
+    }
+    if (g.done) for (const [t, ids] of Object.entries(g.att)) for (const id of ids) { const s = r.get(id); if (s) { s.gp++; s.team ??= t; } }
+  }
+  return [...r.values()].filter((s) => s.g + s.a > 0).map((s) => {
+    // 팀 표시: 이 디비전에서 뛴 팀 (등록 팀 중 이 디비전 팀이 있으면 그것)
+    const own = [s.p.team, ...s.p.also].find((t) => L.divOf(t) === div && L.teams.includes(t));
+    return { ...s, pts: s.g + s.a, team: own || s.team || s.p.team };
+  });
+}
+
+/* ---------- 그리기 ---------- */
+let L, stDiv = 1, psDiv = 1, psKind = 'pts';
+
+function tabs(el, items, cur, on) {
+  el.innerHTML = items.map(([v, l]) => `<button class="${v === cur ? 'on' : ''}" data-v="${v}">${l}</button>`).join('');
+  el.onclick = (e) => { const b = e.target.closest('button'); if (b) on(isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v); };
+}
+
+function render(m) {
+  L = parse(m);
+  const done = L.games.filter((g) => g.done).sort((a, b) => (b.date + (b.time || '')).localeCompare(a.date + (a.time || '')));
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  const up = L.games.filter((g) => !g.done && g.date >= today).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
+
+  $('nTeams').textContent = L.teams.length;
+  $('nPlayers').textContent = L.players.length;
+  $('nGames').textContent = done.length;
+  $('leagueSub').textContent = `디비전 1·2 · ${L.teams.length}팀`;
+
+  const dv = (g) => L.divOf(g.home) === 2 ? '<span class="div d2">D2</span>' : '<span class="div">D1</span>';
+  $('resultList').innerHTML = done.slice(0, 8).map((g) => {
+    const side = (t, s, lose) => `<div class="side ${lose ? 'lose' : ''}">${emblem(t)}<span class="n">${esc(t)}</span><span class="s">${s}</span></div>`;
+    return `<a class="card game" href="/#/schedule"><div class="top"><span>${md(g.date)}${g.time ? ' ' + g.time : ''}</span>${dv(g)}</div>
+      ${side(g.home, g.h, g.h < g.a)}${side(g.away, g.a, g.a < g.h)}</a>`;
+  }).join('') || '<div class="card empty" style="grid-column:1/-1">아직 끝난 경기가 없습니다.</div>';
+
+  $('upList').innerHTML = up.slice(0, 6).map((g) => `<div class="up">
+      <div class="d"><b>${md(g.date)}</b><span>${g.time || ''}</span></div>
+      <div class="vs">${emblem(g.home, 28)}<span>${esc(g.home)}</span><i>vs</i>${emblem(g.away, 28)}<span>${esc(g.away)}</span></div>
+      <div class="pl">${dv(g)}</div></div>`).join('') || '<div class="empty">예정된 경기가 없습니다.</div>';
+
+  drawStandings();
+  drawStats();
+}
+
+function drawStandings() {
+  tabs($('stDiv'), [[1, '디비전 1'], [2, '디비전 2']], stDiv, (v) => { stDiv = v; drawStandings(); });
+  $('stBody').innerHTML = standings(L, stDiv).map((r) => {
+    const gd = r.gf - r.ga;
+    return `<tr><td class="rk ${r.rk === 1 && r.g ? 'first' : ''}">${r.rk}</td>
+      <td class="l"><span class="tm">${emblem(r.t, 32)}${esc(r.t)}</span></td>
+      <td>${r.g}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${gd > 0 ? '+' + gd : gd}</td><td class="pts">${r.pts}</td></tr>`;
+  }).join('');
+}
+
+function drawStats() {
+  tabs($('psDiv'), [[1, '디비전 1'], [2, '디비전 2']], psDiv, (v) => { psDiv = v; drawStats(); });
+  tabs($('psKind'), [['pts', '포인트'], ['g', '골'], ['a', '어시']], psKind, (v) => { psKind = v; drawStats(); });
+  const k = psKind;
+  const list = pstats(L, psDiv).sort((x, y) => y[k] - x[k] || y.pts - x.pts || y.g - x.g || x.p.name.localeCompare(y.p.name)).slice(0, 10);
+  let prev = null, rk = 0;
+  $('psBody').innerHTML = list.map((s, i) => {
+    const show = s[k] !== prev; if (show) rk = i + 1; prev = s[k];
+    const cell = (key) => `<td class="${key === k ? 'big' : ''}">${s[key]}</td>`;
+    return `<tr><td class="rk ${rk === 1 ? 'first' : ''}">${show ? rk : ''}</td>
+      <td class="l pn"><b>${esc(s.p.name)}</b><small>#${s.p.no}</small></td>
+      <td class="l"><span class="tm" style="font-weight:500">${emblem(s.team, 26)}${esc(s.team)}</span></td>
+      <td>${s.gp}</td>${cell('g')}${cell('a')}${cell('pts')}</tr>`;
+  }).join('') || '<tr><td colspan="7" class="empty">아직 기록이 없습니다.</td></tr>';
+}
+
+async function loadNews() {
+  const q = await getDocs(query(collection(db, 'news'), orderBy('at', 'desc'), limit(3)));
+  const docs = q.docs.map((d) => ({ id: d.id, ...d.data() }));
+  if (!docs.length) { $('newsList').innerHTML = '<div class="card empty" style="grid-column:1/-1">아직 소식이 없습니다.</div>'; return; }
+  $('newsList').innerHTML = docs.map((n) => {
+    const text = String(n.body || '').split('\n').filter((l) => !/^\{\{img:/.test(l.trim())).join(' ').trim();
+    const dt = new Date(+n.at || 0);
+    return `<a class="card nw" href="/#/news/${n.id}"><div class="ph" id="ph_${n.id}"></div><div class="tx">
+      <h4>${esc(n.title)}</h4><p>${esc(text)}</p><div class="dt">${dt.getFullYear()}.${dt.getMonth() + 1}.${dt.getDate()}</div></div></a>`;
+  }).join('');
+  // 글의 첫 사진 (news/{글}/imgs/{ID}, JPEG base64)
+  for (const n of docs) {
+    const m = String(n.body || '').match(/\{\{img:([^}]+)\}\}/);
+    const el = $('ph_' + n.id);
+    if (!m) { el.remove(); continue; }
+    getDoc(doc(db, 'news', n.id, 'imgs', m[1])).then((s) => {
+      const img = s.data()?.img;
+      if (img) el.style.backgroundImage = `url(data:image/jpeg;base64,${img})`;
+    }).catch(() => {});
+  }
+}
+
+$('joinForm').onsubmit = (e) => { e.preventDefault(); alert('초안이라 신청은 아직 보내지지 않습니다.'); };
+</script>
+</body>
+</html>
