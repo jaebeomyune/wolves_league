@@ -155,18 +155,20 @@ function frame(page) {
       <nav id="nav">${nav.map(([p, l]) => `<a href="${link(p)}" class="${p === page || (!p && page === 'home') ? 'on' : ''}">${l}</a>`).join('')}
         <a href="${link('')}#join">리그 모집</a></nav>
       <a class="btn line" id="joinBtn" href="${link('')}#join"><span class="hide-s">리그&nbsp;</span>운영 신청</a>
-      <a class="btn blue" id="loginBtn" href="${APP}">로그인</a>
+      <a class="btn blue" id="loginBtn" target="_blank" href="${APP}">로그인</a>
       <button class="menu" id="menuBtn" aria-label="메뉴"><span></span></button>
     </div></header>`);
   document.body.insertAdjacentHTML('beforeend', `<footer><div class="wrap">
     <div><b>ON THE ICE</b>스포츠 리그 플랫폼 · 대경리그 운영</div>
-    <div class="links"><a href="${link('')}#join">리그 모집</a><a href="${APP}">로그인</a><span>개인정보처리방침 (준비 중)</span></div>
+    <div class="links"><a href="${link('')}#join">리그 모집</a><a target="_blank" href="${APP}">로그인</a><span>개인정보처리방침 (준비 중)</span></div>
   </div></footer>`);
   $('menuBtn').onclick = () => $('nav').classList.toggle('open');
 }
 
-function gate(title, sub, btn = '로그인하러 가기') {
-  $('main').innerHTML = `<div class="gate"><b>${title}</b><span>${sub}</span><a class="btn blue" href="${APP}">${btn}</a></div>`;
+function gate(title, sub, btn = '로그인') {
+  // '로그인'은 앱을 새 창으로, '홈으로'·'다시 열기'는 이 창에서
+  const href = btn === '홈으로' ? link('') : btn === '다시 열기' ? location.href : APP;
+  $('main').innerHTML = `<div class="gate"><b>${title}</b><span>${sub}</span><a class="btn blue" ${href === APP ? 'target="_blank" ' : ''}href="${href}">${btn}</a></div>`;
 }
 
 /* ---------- 시작 ---------- */
@@ -176,7 +178,6 @@ export function start(page) {
   let first = true;
   onAuthStateChanged(auth, async (u) => {
     USER = u;
-    if (u) { $('loginBtn').textContent = '내 화면'; }
     if (!first) return location.reload(); // 로그인 상태가 바뀌면 다시 그림 (미리보기 에뮬레이터 로그인 등)
     first = false;
     if (PREVIEW && (!u || (u.email || '').endsWith('@ontheice.app'))) {
@@ -413,7 +414,7 @@ const PAGES = {
       <section style="padding-top:12px"><article class="card article">
         <h1>${esc(n.title)}</h1><div class="dt">${dateText(n.at)} · 조회 ${+n.vc || 0}</div>
         <div class="body">${parts.map((p) => p.img ? `<img id="img_${esc(p.img)}" alt="">` : `<p>${esc(p.t.trim())}</p>`).join('')}</div>
-        <div class="foot"><span>댓글과 좋아요는 로그인하면 남길 수 있습니다.</span><a class="btn line" href="${APP}#/news/${esc(id)}">댓글 보기</a></div>
+        <div class="foot"><span>댓글과 좋아요는 로그인하면 남길 수 있습니다.</span><a class="btn line" target="_blank" href="${APP}#/news/${esc(id)}">댓글 보기</a></div>
       </article></section></div>`;
     for (const p of parts.filter((p) => p.img)) {
       getDoc(doc(db, 'news', id, 'imgs', p.img)).then((x) => { const v = x.data()?.img; const el = document.getElementById('img_' + p.img); if (el) v ? (el.src = `data:image/jpeg;base64,${v}`) : el.remove(); }).catch(() => {});
