@@ -256,7 +256,7 @@ const PAGES = {
     };
     drawSt(); drawPs();
     newsCards($('newsList'), 3);
-    $('joinForm').onsubmit = (e) => { e.preventDefault(); alert('신청 접수는 준비 중입니다. 지금은 대경리그 사무국으로 문의해 주세요.'); };
+    $('joinForm').onsubmit = (e) => { e.preventDefault(); alert('신청 접수는 준비 중입니다.'); };
     if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
   },
 
