@@ -8,8 +8,8 @@
 <link rel="icon" href="/favicon.png">
 <!--
   새 홈페이지 초안 (2026-12-10). 지금 웹(/)은 그대로 두고 따로 만듦.
-  PC 웹 오른쪽 아래 '수정중' 버튼(최고관리자만)으로 들어옴. 데이터는 지금 앱과 같은 Firestore를
-  앱의 로그인 상태(같은 주소라 공유)로 읽음. 정식으로 열 때는 공개용 데이터로 바꿔야 함.
+  PC 웹 오른쪽 아래 '수정중' 버튼(최고관리자만)으로 들어옴. 기록은 공개 문서 public/league(누구나 읽기,
+  관리자 저장 때마다 갱신)와 news를 읽음. 정식으로 열기 전까지는 최고관리자 로그인일 때만 보여 줌.
 -->
 <style>
 @font-face { font-family: P; src: url(/assets/assets/fonts/Pretendard-Regular.otf); font-weight: 400; }
@@ -350,7 +350,7 @@ onAuthStateChanged(auth, async (u) => {
   if (!u) return gate('최고관리자만 볼 수 있는 초안입니다');
   if ((u.email || '').endsWith('@ontheice.app')) return gate('준비 중인 페이지입니다');
   try {
-    const snap = await getDoc(doc(db, 'league/main'));
+    const snap = await getDoc(doc(db, 'public/league'));
     render(snap.data());
     $('gate').hidden = true;
     $('main').hidden = false;
