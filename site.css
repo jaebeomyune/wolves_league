@@ -224,7 +224,8 @@ footer .links { display: flex; gap: 20px; }
   nav { display: none; position: absolute; top: 64px; left: 0; right: 0; background: #fff; flex-direction: column; gap: 0; padding: 8px 20px 16px; border-bottom: 1px solid var(--grayLighter); box-shadow: 0 8px 16px rgba(30,41,59,.06); }
   nav.open { display: flex; }
   nav a { padding: 12px 0; font-size: 17px; }
-  header .wrap > .btn { margin-left: auto; height: 40px; padding: 0 16px; }
+  header .wrap > .btn { height: 40px; padding: 0 16px; }
+  #joinBtn { margin-left: auto; }
   .hero { padding: 40px 0; }
   .hero .wrap { grid-template-columns: 1fr; gap: 32px; }
   .hero h1 { font-size: 34px; }
@@ -237,6 +238,8 @@ footer .links { display: flex; gap: 20px; }
 /* 폰 */
 @media (max-width: 600px) {
   .logo { font-size: 17px; } .logo img { width: 26px; height: 26px; }
+  header .wrap { gap: 8px; }
+  header .wrap > .btn { height: 36px; padding: 0 12px; font-size: 14px; border-radius: 10px; }
   .hero h1 { font-size: 28px; }
   .hero br { display: none; }
   .num { padding: 18px; } .num .v { font-size: 28px; }
@@ -270,3 +273,5 @@ footer .links { display: flex; gap: 20px; }
   .teamhead .facts { margin-left: 0; width: 100%; justify-content: space-between; gap: 8px; }
   .mnav b { min-width: 110px; font-size: 19px; }
 }
+/* PC: 리그 운영 신청·로그인 버튼 사이는 좁게 */
+@media (min-width: 1001px) { #loginBtn { margin-left: -28px; } }

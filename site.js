@@ -154,11 +154,12 @@ function frame(page) {
       <a class="logo" href="${link('')}"><img src="${ASSET}figma/logo_ring.svg" alt="">ON THE ICE</a>
       <nav id="nav">${nav.map(([p, l]) => `<a href="${link(p)}" class="${p === page || (!p && page === 'home') ? 'on' : ''}">${l}</a>`).join('')}
         <a href="${link('')}#join">리그 모집</a></nav>
+      <a class="btn line" id="joinBtn" href="${link('')}#join"><span class="hide-s">리그&nbsp;</span>운영 신청</a>
       <a class="btn blue" id="loginBtn" href="${APP}">로그인</a>
       <button class="menu" id="menuBtn" aria-label="메뉴"><span></span></button>
     </div></header>`);
   document.body.insertAdjacentHTML('beforeend', `<footer><div class="wrap">
-    <div><b>ON THE ICE</b>아마추어 아이스하키 리그 플랫폼 · 대경리그 운영</div>
+    <div><b>ON THE ICE</b>스포츠 리그 플랫폼 · 대경리그 운영</div>
     <div class="links"><a href="${link('')}#join">리그 모집</a><a href="${APP}">로그인</a><span>개인정보처리방침 (준비 중)</span></div>
   </div></footer>`);
   $('menuBtn').onclick = () => $('nav').classList.toggle('open');
@@ -202,10 +203,9 @@ const PAGES = {
     $('main').innerHTML = `
     <div class="hero"><div class="wrap">
       <div>
-        <div class="eyebrow">아마추어 아이스하키 리그 플랫폼</div>
+        <div class="eyebrow">스포츠 리그 플랫폼</div>
         <h1>경기 기록과 순위, <br>선수 기록을 한곳에서.</h1>
-        <p>리그는 경기 기록만 넣고, 선수와 가족·팬은 어디서든 결과를 봅니다. <br>순위와 개인 기록은 자동으로 정리됩니다.</p>
-        <div class="btns"><a class="btn blue big" href="#league">${LEAGUE.name} 보기</a><a class="btn line big" href="#join">리그 운영 신청</a></div>
+        <p>경기 기록과 순위를 언제 어디서든 온더아이스에서 확인하세요.</p>
       </div>
       <div class="nums">
         <div class="num"><div class="v">${LEAGUES.length}</div><div class="l">참여 리그</div></div>
