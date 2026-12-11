@@ -148,20 +148,20 @@ const doneGames = () => L.games.filter((g) => g.done).sort((a, b) => when(b).loc
 const upGames = () => L.games.filter((g) => !g.done && g.date >= today()).sort((a, b) => when(a).localeCompare(when(b)));
 
 function frame(page) {
-  const nav = [['', '홈'], ['schedule', '일정·결과'], ['standings', '순위'], ['stats', '기록'], ['news', '뉴스']];
+  const nav = [['', '홈'], ['schedule', '일정·결과'], ['standings', '순위'], ['stats', '기록'], ['news', '뉴스'], ['join', '리그 모집']];
   document.body.insertAdjacentHTML('afterbegin', `
     ${PREVIEW ? '<div class="draft"><b>초안</b>새 홈페이지 미리보기 · 최고관리자만 보임 · 지금 사이트에는 반영되지 않음</div>' : ''}
     <header><div class="wrap">
       <a class="logo" href="${link('')}"><img src="${ASSET}figma/logo_ring.svg" alt="">ON THE ICE</a>
       <nav id="nav">${nav.map(([p, l]) => `<a href="${link(p)}" class="${p === page || (!p && page === 'home') ? 'on' : ''}">${l}</a>`).join('')}
-        <a href="${link('')}#join">리그 모집</a></nav>
-      <a class="btn line" id="joinBtn" href="${link('')}#join"><span class="hide-s">리그&nbsp;</span>운영 신청</a>
+</nav>
+      <a class="btn line" id="joinBtn" href="${link('join')}"><span class="hide-s">리그&nbsp;</span>운영 신청</a>
       <a class="btn blue" id="loginBtn" target="_blank" href="${APP}">로그인</a>
       <button class="menu" id="menuBtn" aria-label="메뉴"><span></span></button>
     </div></header>`);
   document.body.insertAdjacentHTML('beforeend', `<footer><div class="wrap">
     <div><b>ON THE ICE</b>스포츠 리그 플랫폼</div>
-    <div class="links"><a href="${link('')}#join">리그 모집</a><a target="_blank" href="${APP}">로그인</a><span>개인정보처리방침 (준비 중)</span></div>
+    <div class="links"><a href="${link('join')}">리그 모집</a><a target="_blank" href="${APP}">로그인</a><span>개인정보처리방침 (준비 중)</span></div>
   </div></footer>`);
   $('menuBtn').onclick = () => $('nav').classList.toggle('open');
 }
@@ -188,7 +188,7 @@ export function start(page) {
       return;
     }
     try {
-      if (page !== 'news') L = parse((await getDoc(doc(db, LEAGUE.doc))).data() || {});
+      if (page !== 'news' && page !== 'join') L = parse((await getDoc(doc(db, LEAGUE.doc))).data() || {});
       await PAGES[page]();
     } catch (e) {
       console.error(e);
@@ -218,7 +218,7 @@ const PAGES = {
     </div></div>
     <div class="wrap">
       <div class="leagues">${LEAGUES.map((l) => `<a class="lg ${l === LEAGUE ? 'on' : ''}" href="${BASE}?league=${l.id}#league">${l.card}</a>`).join('')}
-        <a class="lg wait" href="#join">리그 모집 중</a></div>
+        <a class="lg wait" href="${link('join')}">리그 모집 중</a></div>
       <div class="league-title" id="league"><h2>${LEAGUE.name}</h2><span class="tag">2026 시즌</span>
         <span class="sub">${L.hasDivs ? '디비전 1·2 · ' : ''}${L.teams.length}팀</span></div>
       <section>
@@ -242,7 +242,7 @@ const PAGES = {
       </section>
       <section><div class="sh"><h2>이벤트</h2></div><div class="card empty">시즌 이벤트는 준비 중입니다.</div></section>
     </div>
-    ${joinBlock()}`;
+`;
     let stDiv = 1, psDiv = 1, psKind = 'pts';
     const drawSt = () => {
       divTabs($('stDiv'), stDiv, (v) => { stDiv = v; drawSt(); });
@@ -260,7 +260,6 @@ const PAGES = {
     };
     drawSt(); drawPs();
     newsCards($('newsList'), 3);
-    $('joinForm').onsubmit = (e) => { e.preventDefault(); alert('신청 접수는 준비 중입니다.'); };
     if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
   },
 
@@ -422,6 +421,12 @@ const PAGES = {
     for (const p of parts.filter((p) => p.img)) {
       getDoc(doc(db, 'news', id, 'imgs', p.img)).then((x) => { const v = x.data()?.img; const el = document.getElementById('img_' + p.img); if (el) v ? (el.src = `data:image/jpeg;base64,${v}`) : el.remove(); }).catch(() => {});
     }
+  },
+
+  /* 리그 모집 (2026-12-11 별도 페이지: 메뉴·위 '리그 운영 신청'·리그 선택 바 '리그 모집 중') */
+  async join() {
+    $('main').innerHTML = joinBlock();
+    $('joinForm').onsubmit = (e) => { e.preventDefault(); alert('신청 접수는 준비 중입니다.'); };
   },
 
   /* 팀 (로그인했을 때만): 순위·명단·경기·선수 기록 */

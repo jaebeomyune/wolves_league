@@ -189,7 +189,7 @@ a.tm:hover { color: var(--primary); }
 .teamhead .facts span { color: var(--gray); font-size: 14px; }
 
 /* 리그 모집 */
-.join { background: #fff; padding: 72px 0; margin-top: 40px; }
+.join { background: #fff; padding: 64px 0 72px; }
 .feat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
 .feat div { background: var(--bg); border-radius: 20px; padding: 24px; }
 .feat b { display: block; font-size: 17px; margin-bottom: 6px; }
