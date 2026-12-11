@@ -493,8 +493,8 @@ async function newsCards(el, n) {
 
 const joinBlock = () => `<div class="join" id="join"><div class="wrap">
   <div class="eyebrow">리그 모집</div>
-  <h2 style="font-size:clamp(26px,4vw,34px)">우리 리그도 ON THE ICE로</h2>
-  <p style="color:var(--gray);font-size:17px;margin-top:10px">스포츠 리그와 리그 소속 팀이면 언제든지 신청할 수 있습니다. 승인 후 리그 페이지와 선수 계정을 만들어 드립니다.</p>
+  <h2 style="font-size:clamp(26px,4vw,34px)">ON THE ICE 참여하기</h2>
+  <p style="color:var(--gray);font-size:17px;margin-top:10px">리그 관리가 필요하시면 언제든지 신청해 주세요. 승인 후 리그 페이지와 선수 계정을 만들어 드립니다.</p>
   <div class="feat">
     <div><b>자동 순위·기록</b><span>경기 기록만 넣으면 팀 순위와 선수별 골·어시스트가 바로 정리됩니다.</span></div>
     <div><b>선수 개인 계정</b><span>선수마다 앱에서 내 기록을 보고, 팀 게시판에서 이야기합니다.</span></div>
