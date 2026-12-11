@@ -496,8 +496,8 @@ const joinBlock = () => `<div class="join" id="join"><div class="wrap">
   <h2 style="font-size:clamp(26px,4vw,34px)">ON THE ICE 참여하기</h2>
   <p style="color:var(--gray);font-size:17px;margin-top:10px">리그 관리가 필요하시면 언제든지 신청해 주세요. 승인 후 리그 페이지와 선수 계정을 만들어 드립니다.</p>
   <div class="feat">
-    <div><b>자동 순위·기록</b><span>경기 기록만 넣으면 팀 순위와 선수별 골·어시스트가 바로 정리됩니다.</span></div>
-    <div><b>선수 개인 계정</b><span>선수마다 앱에서 내 기록을 보고, 팀 게시판에서 이야기합니다.</span></div>
+    <div><b>경기 기록</b><span>경기 기록만 넣으면 순위와 선수 개인의 기록이 바로 정리됩니다.</span></div>
+    <div><b>선수 개인 계정</b><span>앱에서 직접 내 기록을 확인하고 팀 게시판을 활용할 수 있습니다.</span></div>
     <div><b>경기 예측</b><span>경기 전 결과와 득점자를 맞히는 예측으로 리그가 더 재밌어집니다.</span></div>
     <div><b>전광판·기록지</b><span>태블릿 전광판으로 경기를 진행하고 기록지를 그대로 남깁니다.</span></div>
   </div>
