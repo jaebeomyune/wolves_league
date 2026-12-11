@@ -47,7 +47,7 @@ nav a.on { font-weight: 700; }
 .ph1 .sub { color: var(--gray); margin-top: 4px; }
 
 /* 첫 화면 */
-.hero { background: #fff; padding: 72px 0 64px; }
+.hero { background: #fff url(hero.svg) left center / auto 100% no-repeat; padding: 72px 0 64px; }
 .hero .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; }
 .eyebrow { color: var(--primary); font-weight: 700; font-size: 15px; margin-bottom: 14px; }
 .hero h1 { font-size: 46px; line-height: 1.25; font-weight: 700; letter-spacing: -.02em; }

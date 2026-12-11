@@ -134537,7 +134537,7 @@ if(o.gmt())l.push(B.akr)
 n.push(A.dg(B.aD,new A.a1(B.a61,A.ab(l,B.l,B.f,B.al,0,q,q),q),B.O,!1,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,q,new A.azK(a),q,q,q,q,q,q,!1,B.aA))}n.push(B.aC)
 n.push(A.x("Copyright \xa9 2026 ON THE ICE. All rights reserved.",q,q,q,q,q,A.D(q,q,B.z,q,q,q,q,q,p,q,q,12,q,q,B.i,q,q,!0,q,-0.6,q,q,q,q,q,q),q,q,q))
 n.push(B.d3)
-n.push(A.x("\ubc84\uc804 1211.1350",q,q,q,q,q,A.D(q,q,B.aU,q,q,q,q,q,p,q,q,12,q,q,B.i,q,q,!0,q,-0.6,q,q,q,q,q,q),q,q,q))
+n.push(A.x("\ubc84\uc804 1211.1411",q,q,q,q,q,A.D(q,q,B.aU,q,q,q,q,q,p,q,q,12,q,q,B.i,q,q,!0,q,-0.6,q,q,q,q,q,q),q,q,q))
 m.push(new A.a1(B.a5U,A.ak(n,B.l,B.f,B.h,0,B.q),q))
 return A.eA(m,B.a4,!1)}}
 A.azN.prototype={
@@ -134615,7 +134615,7 @@ n=p?m:j.c
 if(n==null)n="\uad00\ub9ac\uc790"
 n=A.x(n,1,B.G,m,m,m,A.D(m,m,B.v,m,m,m,m,m,l,m,m,17,m,m,B.k,m,m,!0,m,-0.6,m,m,m,m,m,m),m,m,m)
 p=p?"\uad00\ub9ac\uc790 \uacc4\uc815":j.d+" #"+j.b
-return A.aV(m,A.ak(A.a([e,s,q,new A.a1(B.a6V,A.ab(A.a([o,B.bh,A.aq(A.ak(A.a([n,A.x(p,1,B.G,m,m,m,A.D(m,m,B.z,m,m,m,m,m,l,m,m,13,m,m,B.i,m,m,!0,m,-0.6,m,m,m,m,m,m),m,m,m)],d),B.a9,B.f,B.h,0,B.q),1),A.hh(m,m,B.a96,m,m,new A.b3S(a,k),m,m,"\ub85c\uadf8\uc544\uc6c3")],d),B.l,B.f,B.h,0,m,m),m),new A.a1(B.a6S,A.x("\ubc84\uc804 1211.1350",m,m,m,m,m,A.D(m,m,B.aU,m,m,m,m,m,l,m,m,12,m,m,B.i,m,m,!0,m,-0.6,m,m,m,m,m,m),m,m,m),m)],d),B.A,B.f,B.h,0,B.q),B.n,B.j,m,m,m,m,m,m,m,m,280)}}
+return A.aV(m,A.ak(A.a([e,s,q,new A.a1(B.a6V,A.ab(A.a([o,B.bh,A.aq(A.ak(A.a([n,A.x(p,1,B.G,m,m,m,A.D(m,m,B.z,m,m,m,m,m,l,m,m,13,m,m,B.i,m,m,!0,m,-0.6,m,m,m,m,m,m),m,m,m)],d),B.a9,B.f,B.h,0,B.q),1),A.hh(m,m,B.a96,m,m,new A.b3S(a,k),m,m,"\ub85c\uadf8\uc544\uc6c3")],d),B.l,B.f,B.h,0,m,m),m),new A.a1(B.a6S,A.x("\ubc84\uc804 1211.1411",m,m,m,m,m,A.D(m,m,B.aU,m,m,m,m,m,l,m,m,12,m,m,B.i,m,m,!0,m,-0.6,m,m,m,m,m,m),m,m,m),m)],d),B.A,B.f,B.h,0,B.q),B.n,B.j,m,m,m,m,m,m,m,m,280)}}
 A.b3T.prototype={
 $5$dot$icon$label$on$onTap(a,b,c,d,e){var s=null,r=d?B.ZY:s,q=b.$1(d?B.C:B.aU),p=d?B.k:B.ac
 q=A.a([q,B.Wc,A.aq(A.x(c,1,B.G,s,s,s,A.D(s,s,d?B.C:B.z,s,s,s,s,s,"Pretendard",s,s,18,s,s,p,s,s,!0,s,-0.6,s,s,s,s,s,s),s,s,s),1)],t.p)
