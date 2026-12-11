@@ -29,7 +29,8 @@ const BASE = PREVIEW ? '/preview/' : '/';
 const APP = PREVIEW ? '/' : '/app/'; // 로그인하면 쓰는 지금 서비스
 const ASSET = APP + 'assets/assets/';
 const params = new URLSearchParams(location.search);
-const LEAGUES = [{ id: 'daegyeong', name: '대경리그', region: '대구', doc: 'public/league' }];
+// card: 리그 선택 바 버튼 이름 (앱 로그인 리그 카드와 같음)
+const LEAGUES = [{ id: 'daegyeong', name: '대경리그', card: '대경리그 아이스하키', region: '대구', doc: 'public/league' }];
 const LEAGUE = LEAGUES.find((l) => l.id === params.get('league')) || LEAGUES[0];
 const link = (page, q = {}) => {
   const s = new URLSearchParams(q);
@@ -216,7 +217,7 @@ const PAGES = {
       </div>
     </div></div>
     <div class="wrap">
-      <div class="leagues">${LEAGUES.map((l) => `<a class="lg ${l === LEAGUE ? 'on' : ''}" href="${BASE}?league=${l.id}#league">${l.name} <small>${l.region}</small></a>`).join('')}
+      <div class="leagues">${LEAGUES.map((l) => `<a class="lg ${l === LEAGUE ? 'on' : ''}" href="${BASE}?league=${l.id}#league">${l.card}</a>`).join('')}
         <a class="lg wait" href="#join">리그 모집 중</a></div>
       <div class="league-title" id="league"><h2>${LEAGUE.name}</h2><span class="tag">2026 시즌</span>
         <span class="sub">${L.hasDivs ? '디비전 1·2 · ' : ''}${L.teams.length}팀</span></div>
