@@ -240,7 +240,6 @@ const PAGES = {
         <div class="sh"><h2>리그 소식</h2><a class="more" href="${link('news')}">전체 뉴스</a></div>
         <div class="news" id="newsList"></div>
       </section>
-      <section><div class="sh"><h2>이벤트</h2></div><div class="card empty">시즌 이벤트는 준비 중입니다.</div></section>
     </div>
 `;
     let stDiv = 1, psDiv = 1, psKind = 'pts';
