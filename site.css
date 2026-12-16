@@ -292,6 +292,8 @@ footer .links { display: flex; gap: 20px; }
 .doc h3 { color: var(--black); font-size: 17px; margin: 28px 0 8px; }
 .doc ul { padding-left: 20px; }
 .doc li { margin: 4px 0; }
+.doc p { margin: 4px 0; }
+.doc p.sub { padding-left: 16px; }
 /* 운영자 (/admin/) */
 .login { max-width: 440px; margin: 64px auto; padding: 36px; display: flex; flex-direction: column; gap: 14px; }
 .login h2 { font-size: 26px; }
