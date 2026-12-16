@@ -161,7 +161,7 @@ function frame(page) {
     </div></header>`);
   document.body.insertAdjacentHTML('beforeend', `<footer><div class="wrap">
     <div><b>ON THE ICE</b>스포츠 리그 플랫폼</div>
-    <div class="links"><a href="${link('join')}">리그 모집</a><a target="_blank" href="${APP}">로그인</a><a href="${link('privacy')}">개인정보처리방침</a><a href="${link('admin')}">운영자 로그인</a></div>
+    <div class="links"><a href="${link('join')}">리그 모집</a><a target="_blank" href="${APP}">로그인</a><a href="${link('terms')}">이용약관</a><a href="${link('privacy')}"><b>개인정보처리방침</b></a><a href="${link('admin')}">운영자 로그인</a></div>
   </div></footer>`);
   $('menuBtn').onclick = () => $('nav').classList.toggle('open');
 }
@@ -188,7 +188,7 @@ export function start(page) {
       return;
     }
     try {
-      if (!['news', 'join', 'admin', 'privacy'].includes(page)) L = parse((await getDoc(doc(db, LEAGUE.doc))).data() || {});
+      if (!['news', 'join', 'admin', 'privacy', 'terms'].includes(page)) L = parse((await getDoc(doc(db, LEAGUE.doc))).data() || {});
       await PAGES[page]();
     } catch (e) {
       console.error(e);
@@ -422,6 +422,11 @@ const PAGES = {
     }
   },
 
+  /* 이용약관 (2026-12-16) */
+  async terms() {
+    $('main').innerHTML = `<div class="wrap"><div class="ph1"><div class="crumb">ON THE ICE</div><h1>이용약관</h1></div><div class="card doc">${TERMS}</div></div>`;
+  },
+
   /* 개인정보처리방침 (2026-12-16) */
   async privacy() {
     $('main').innerHTML = `<div class="wrap"><div class="ph1"><div class="crumb">ON THE ICE</div><h1>개인정보처리방침</h1></div><div class="card doc">${PRIVACY}</div></div>`;
@@ -565,6 +570,30 @@ async function newsCards(el, n) {
   }
   for (const x of docs.slice(6)) document.getElementById('ph_' + x.id)?.remove();
 }
+
+/* ---------- 이용약관 (2026-12-16, 앱 lib/legal.dart kTerms와 같은 내용) ---------- */
+const TERMS = `
+<p>이 약관은 ON THE ICE(이하 '서비스')가 제공하는 스포츠 리그 기록 서비스(홈페이지와 앱)의 이용 조건을 정합니다.</p>
+<h3>제1조 서비스 내용</h3>
+<p>서비스는 경기 일정·결과, 순위, 선수 개인 기록, 선수 계정, 팀 게시판, 경기 예측, 전광판 등을 무료로 제공합니다.</p>
+<h3>제2조 계정</h3>
+<p>선수 계정은 리그가 등록한 명단으로 만들어집니다. 계정은 본인만 쓸 수 있습니다.</p><p>처음 로그인한 뒤에는 비밀번호를 바꿔 주세요. 비밀번호 관리 책임은 본인에게 있습니다.</p>
+<h3>제3조 경기 기록과 공개</h3>
+<p>경기 기록은 리그의 공식 기록지를 바탕으로 운영자가 입력합니다.</p><p>선수 이름, 등번호, 소속 팀, 경기 기록은 홈페이지에 공개됩니다. 기록이 틀렸으면 문의해 주세요. 확인 후 고칩니다.</p>
+<h3>제4조 게시물</h3>
+<p>게시글과 댓글의 책임은 쓴 사람에게 있습니다.</p><p>욕설, 비방, 다른 사람의 개인정보, 광고 등은 운영자가 알리지 않고 지울 수 있습니다.</p>
+<h3>제5조 경기 예측</h3>
+<p>경기 예측은 재미를 위한 기능입니다. 예측이나 점수를 돈이나 상품을 건 내기에 쓰면 안 됩니다.</p>
+<h3>제6조 이용 제한</h3>
+<p>이 약관을 어기면 서비스 이용을 제한하거나 계정을 정지할 수 있습니다.</p>
+<h3>제7조 서비스 변경과 중단</h3>
+<p>운영 사정에 따라 서비스를 바꾸거나 중단할 수 있습니다. 이 경우 미리 공지합니다.</p>
+<h3>제8조 책임</h3>
+<p>서비스는 무료로 제공됩니다. 운영자의 고의나 중대한 과실이 없는 기록 오류, 서비스 중단으로 생긴 손해는 책임지지 않습니다.</p>
+<h3>제9조 약관 변경</h3>
+<p>약관을 바꾸면 공지합니다. 중요한 변경은 다시 동의를 받습니다.</p>
+<h3>부칙</h3>
+<p>이 약관은 2026년 12월 16일부터 적용합니다.<br>문의: contact.ontheice@gmail.com</p>`;
 
 /* ---------- 개인정보처리방침 (2026-12-16 초안) ---------- */
 const PRIVACY = `
