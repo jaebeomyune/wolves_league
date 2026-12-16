@@ -283,3 +283,46 @@ footer .links { display: flex; gap: 20px; }
 }
 /* PC: 리그 운영 신청·로그인 버튼 사이는 좁게 */
 @media (min-width: 1001px) { #loginBtn { margin-left: -28px; } }
+
+/* 참가 신청 함정 칸·처리방침 링크 (2026-12-16) */
+.form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form .agree a { color: var(--primary); text-decoration: underline; white-space: nowrap; }
+/* 개인정보처리방침 */
+.doc { padding: 36px 40px; margin: 16px 0 64px; max-width: 880px; color: var(--grayDark); font-size: 15px; line-height: 1.75; }
+.doc h3 { color: var(--black); font-size: 17px; margin: 28px 0 8px; }
+.doc ul { padding-left: 20px; }
+.doc li { margin: 4px 0; }
+/* 운영자 (/admin/) */
+.login { max-width: 440px; margin: 64px auto; padding: 36px; display: flex; flex-direction: column; gap: 14px; }
+.login h2 { font-size: 26px; }
+.login p { color: var(--gray); font-size: 14px; margin-top: -6px; }
+.login label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; color: var(--grayDark); }
+.login input, .aedit input, .aedit select { height: 48px; border: 1.5px solid var(--grayLighter); border-radius: 12px; padding: 0 14px; font-size: 15px; background: #fff; color: var(--black); }
+.login input:focus, .aedit input:focus, .aedit select:focus { outline: 0; border-color: var(--primary); }
+.login .err { color: var(--danger, #E5484D); font-size: 14px; min-height: 20px; }
+.adhead { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.adhead > span { color: var(--gray); font-size: 14px; padding-bottom: 6px; }
+.adhead a { color: var(--primary); }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 16px; }
+.chip { border: 0; background: #fff; box-shadow: var(--shadow); padding: 9px 16px; border-radius: 999px; font-size: 14px; color: var(--grayDark); cursor: pointer; font-family: inherit; }
+.chip.on { background: var(--primary); color: #fff; }
+.apply { padding: 22px 26px; margin-bottom: 12px; }
+.apply .ah { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.apply .ah b { font-size: 18px; }
+.apply .ah small { color: var(--gray); font-size: 14px; }
+.apply .tag.contact { background: #FFF4E5; color: #B25E09; }
+.apply .tag.ok { background: var(--successLight); color: var(--successDark); }
+.apply .tag.no { background: var(--bg); color: var(--gray); }
+.apply dl { display: grid; grid-template-columns: repeat(4, auto 1fr); gap: 6px 12px; margin: 16px 0; font-size: 14px; }
+.apply dt { color: var(--gray); }
+.apply dd { color: var(--black); word-break: break-all; }
+.aedit { display: flex; gap: 8px; border-top: 1px solid var(--grayLighter); padding-top: 14px; }
+.aedit input { flex: 1; }
+.aedit .btn { height: 48px; }
+@media (max-width: 1000px) { .apply dl { grid-template-columns: auto 1fr; } }
+@media (max-width: 600px) {
+  .doc { padding: 24px 20px; }
+  .login { padding: 26px 20px; margin: 32px auto; }
+  .adhead { flex-direction: column; align-items: flex-start; }
+  .aedit { flex-wrap: wrap; } .aedit select { flex: 1; } .aedit input { flex-basis: 100%; order: -1; }
+}

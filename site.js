@@ -3,8 +3,8 @@
 // - 페이지마다 <body data-page="..."> → 아래 PAGES의 함수가 그림
 // - /preview/ 아래에서는 초안: 최고관리자 로그인일 때만 보임, 로그인 버튼은 지금 앱(/)으로
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js';
-import { getAuth, onAuthStateChanged, connectAuthEmulator, signInWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js';
-import { getFirestore, connectFirestoreEmulator, doc, getDoc, collection, query, orderBy, limit, getDocs } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js';
+import { getAuth, onAuthStateChanged, connectAuthEmulator, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js';
+import { getFirestore, connectFirestoreEmulator, doc, getDoc, collection, query, orderBy, limit, getDocs, writeBatch, serverTimestamp, updateDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js';
 
 const app = initializeApp({
   apiKey: 'AIzaSyCaZ2XVZztkgnqly98ua3ul9Utoy26iD3o',
@@ -161,7 +161,7 @@ function frame(page) {
     </div></header>`);
   document.body.insertAdjacentHTML('beforeend', `<footer><div class="wrap">
     <div><b>ON THE ICE</b>스포츠 리그 플랫폼</div>
-    <div class="links"><a href="${link('join')}">리그 모집</a><a target="_blank" href="${APP}">로그인</a><span>개인정보처리방침 (준비 중)</span></div>
+    <div class="links"><a href="${link('join')}">리그 모집</a><a target="_blank" href="${APP}">로그인</a><a href="${link('privacy')}">개인정보처리방침</a><a href="${link('admin')}">운영자 로그인</a></div>
   </div></footer>`);
   $('menuBtn').onclick = () => $('nav').classList.toggle('open');
 }
@@ -188,7 +188,7 @@ export function start(page) {
       return;
     }
     try {
-      if (page !== 'news' && page !== 'join') L = parse((await getDoc(doc(db, LEAGUE.doc))).data() || {});
+      if (!['news', 'join', 'admin', 'privacy'].includes(page)) L = parse((await getDoc(doc(db, LEAGUE.doc))).data() || {});
       await PAGES[page]();
     } catch (e) {
       console.error(e);
@@ -422,6 +422,55 @@ const PAGES = {
     }
   },
 
+  /* 개인정보처리방침 (2026-12-16) */
+  async privacy() {
+    $('main').innerHTML = `<div class="wrap"><div class="ph1"><div class="crumb">ON THE ICE</div><h1>개인정보처리방침</h1></div><div class="card doc">${PRIVACY}</div></div>`;
+  },
+
+  /* 운영자 (2026-12-16, /admin/): 플랫폼 관리. 지금은 최고관리자만, 참가 신청 목록 */
+  async admin() {
+    if (!USER) return adminLogin();
+    if (!ADMINS.includes(USER.email)) {
+      $('main').innerHTML = `<div class="gate"><b>운영자 계정이 아닙니다</b><span>지금 이 브라우저는 선수 계정으로 로그인되어 있습니다. 로그아웃하면 이 브라우저의 앱도 로그아웃됩니다.</span><button class="btn line" id="out">로그아웃</button></div>`;
+      $('out').onclick = () => signOut(auth);
+      return;
+    }
+    const snap = await getDocs(query(collection(db, 'applies'), orderBy('at', 'desc'), limit(200)));
+    const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    let tab = 'all';
+    const draw = () => {
+      const rows = list.filter((a) => tab === 'all' || a.st === tab);
+      $('main').innerHTML = `<div class="wrap">
+        <div class="ph1 adhead"><div><div class="crumb">플랫폼 관리</div><h1>참가 신청</h1></div><span>${esc(USER.email)} · <a href="#" id="out">로그아웃</a></span></div>
+        <div class="chips">${[['all', '전체'], ...Object.entries(ST)].map(([k, l]) => `<button class="chip${k === tab ? ' on' : ''}" data-t="${k}">${l} ${k === 'all' ? list.length : list.filter((a) => a.st === k).length}</button>`).join('')}</div>
+        ${rows.length ? rows.map((a) => `<div class="card apply" data-id="${a.id}">
+          <div class="ah"><span class="tag ${a.st}">${ST[a.st] || a.st}</span><b>${esc(a.name)}</b><small>${a.kind === 'team' ? '팀 참가' : '리그 운영'} · ${a.at ? fmtAt(a.at.toDate()) : ''}</small></div>
+          <dl><dt>대표자</dt><dd>${esc(a.rep)}</dd><dt>연락처</dt><dd>${esc(a.contact)}</dd><dt>지역·링크장</dt><dd>${esc(a.region) || '-'}</dd><dt>팀 수 / 선수 수</dt><dd>${esc(a.size) || '-'}</dd></dl>
+          <div class="aedit"><select>${Object.entries(ST).map(([k, l]) => `<option value="${k}"${k === a.st ? ' selected' : ''}>${l}</option>`).join('')}</select>
+          <input placeholder="메모 (관리자만 보임)" maxlength="1000" value="${esc(a.memo || '')}">
+          <button class="btn blue save">저장</button><button class="btn gray del">삭제</button></div>
+        </div>`).join('') : '<div class="card empty">신청이 없습니다.</div>'}
+      </div>`;
+      $('out').onclick = (e) => { e.preventDefault(); signOut(auth); };
+      document.querySelectorAll('.chip[data-t]').forEach((b) => (b.onclick = () => { tab = b.dataset.t; draw(); }));
+      document.querySelectorAll('.apply').forEach((c) => {
+        const a = list.find((x) => x.id === c.dataset.id);
+        c.querySelector('.save').onclick = async () => {
+          a.st = c.querySelector('select').value; a.memo = c.querySelector('input').value.trim();
+          await updateDoc(doc(db, 'applies', a.id), { st: a.st, memo: a.memo });
+          draw();
+        };
+        c.querySelector('.del').onclick = async () => {
+          if (!confirm(`'${a.name}' 신청을 삭제할까요? 되돌릴 수 없습니다.`)) return;
+          await deleteDoc(doc(db, 'applies', a.id));
+          list.splice(list.indexOf(a), 1);
+          draw();
+        };
+      });
+    };
+    draw();
+  },
+
   /* 리그 모집 (2026-12-11 별도 페이지: 메뉴·위 '리그 운영 신청'·리그 선택 바 '리그 모집 중') */
   async join() {
     $('main').innerHTML = joinBlock();
@@ -429,7 +478,29 @@ const PAGES = {
     $('joinOpen').onclick = () => m.showModal();
     $('joinClose').onclick = $('joinCancel').onclick = () => m.close();
     m.onclick = (e) => { if (e.target === m) m.close(); }; // 바깥 누르면 닫힘
-    $('joinForm').onsubmit = (e) => { e.preventDefault(); alert('신청 접수는 준비 중입니다.'); };
+    let opened = 0;
+    $('joinOpen').addEventListener('click', () => { opened = Date.now(); });
+    $('joinForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const f = e.target, v = (n) => f[n].value.trim(), done = () => { f.reset(); m.close(); alert('신청이 접수되었습니다. 확인 후 연락드리겠습니다.'); };
+      // 봇 거르기: 숨긴 칸을 채웠거나 3초 안에 보냄 → 저장하지 않고 끝난 것처럼
+      if (f.website.value || Date.now() - opened < 3000) return done();
+      // 같은 브라우저 하루 1건
+      if (Date.now() - Number(localStorage.getItem('applied_at') || 0) < 864e5) return alert('오늘 이미 신청하셨습니다. 확인 후 연락드리겠습니다.');
+      const btn = f.querySelector('[type=submit]');
+      btn.disabled = true;
+      try {
+        const ref = doc(collection(db, 'applies')), b = writeBatch(db);
+        b.set(ref, { kind: f.kind.value, name: v('name'), region: v('region'), size: v('size'), rep: v('rep'), contact: v('contact'), at: serverTimestamp(), st: 'new', memo: '' });
+        b.set(doc(db, 'public/applyGate'), { t: serverTimestamp(), id: ref.id });
+        await b.commit();
+        localStorage.setItem('applied_at', Date.now());
+        done();
+      } catch (err) {
+        console.error(err);
+        alert('지금은 신청이 몰려 있습니다. 잠시 뒤 다시 신청해 주세요.');
+      } finally { btn.disabled = false; }
+    };
   },
 
   /* 팀 (로그인했을 때만): 순위·명단·경기·선수 기록 */
@@ -495,6 +566,52 @@ async function newsCards(el, n) {
   for (const x of docs.slice(6)) document.getElementById('ph_' + x.id)?.remove();
 }
 
+/* ---------- 개인정보처리방침 (2026-12-16 초안) ---------- */
+const PRIVACY = `
+<p>ON THE ICE(이하 '서비스')는 이용자의 개인정보를 「개인정보 보호법」에 따라 아래와 같이 처리합니다.</p>
+<h3>1. 수집하는 항목과 목적</h3>
+<ul>
+<li><b>리그 참가 신청</b>: 신청 구분, 리그·팀 이름, 지역·링크장, 팀 수·선수 수, 대표자 이름, 대표자 연락처. 신청 확인과 연락에 씁니다.</li>
+<li><b>선수 계정</b>: 이름, 등번호, 소속 팀, 경기 기록. 리그 기록 제공과 로그인에 씁니다.</li>
+<li><b>앱 이용 중 선택</b>: 프로필 사진, 게시글·댓글, 문의 내용, 경기 예측. 앱 서비스 제공에 씁니다.</li>
+</ul>
+<h3>2. 보유 기간</h3>
+<ul>
+<li>참가 신청: 처리를 마친 뒤 1년이 지나면 파기합니다. 승인된 리그는 운영 기간 동안 보관합니다.</li>
+<li>선수 계정: 리그에 참여하는 동안 보관하고, 삭제를 요청하면 바로 파기합니다. 다만 경기 기록(이름·등번호·기록)은 리그 기록으로 남을 수 있습니다.</li>
+</ul>
+<h3>3. 공개 범위</h3>
+<p>홈페이지에는 선수 이름, 등번호, 소속 팀, 경기 기록만 로그인 없이 공개합니다. 프로필 사진, 연락처, 심판·기록원 이름은 공개하지 않습니다.</p>
+<h3>4. 제3자 제공</h3>
+<p>개인정보를 다른 곳에 제공하지 않습니다.</p>
+<h3>5. 처리 위탁과 국외 보관</h3>
+<p>데이터 저장과 로그인은 Google Firebase, 홈페이지 운영은 GitHub Pages를 이용합니다. 이에 따라 정보가 국외(미국 등) 서버에 보관될 수 있습니다.</p>
+<h3>6. 이용자의 권리</h3>
+<p>언제든지 내 정보의 열람, 수정, 삭제, 처리 정지를 요청할 수 있습니다. 아래 문의처로 연락하거나 앱의 '관리자에게 문의하기'를 이용해 주세요.</p>
+<h3>7. 개인정보 보호책임자</h3>
+<p>윤재범 (ON THE ICE 운영자)<br>문의: contact.ontheice@gmail.com</p>
+<h3>8. 시행일</h3>
+<p>이 방침은 2026년 12월 16일부터 적용합니다.</p>`;
+
+/* ---------- 운영자 ---------- */
+const ADMINS = ['jaebeomyune@gmail.com', 'contact.ontheice@gmail.com']; // 최고관리자 (서버 규칙 isAdmin과 같게)
+const ST = { new: '새 신청', contact: '연락함', ok: '승인', no: '거절' };
+const fmtAt = (d) => `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+function adminLogin() {
+  $('main').innerHTML = `<div class="wrap"><form class="card login" id="lf">
+    <div class="eyebrow">플랫폼 관리</div><h2>운영자 로그인</h2>
+    <p>ON THE ICE 운영자 계정으로 로그인하세요. 선수는 위 '로그인'에서 앱으로 들어갑니다.</p>
+    <label>이메일<input name="e" type="email" required autocomplete="username"></label>
+    <label>비밀번호<input name="p" type="password" required autocomplete="current-password"></label>
+    <span class="err" id="le"></span>
+    <button class="btn blue big" type="submit">로그인</button></form></div>`;
+  $('lf').onsubmit = async (e) => {
+    e.preventDefault();
+    try { await signInWithEmailAndPassword(auth, e.target.e.value.trim(), e.target.p.value); }
+    catch { $('le').textContent = '이메일 또는 비밀번호가 맞지 않습니다.'; }
+  };
+}
+
 const joinBlock = () => `<div class="join" id="join"><div class="wrap">
   <div class="eyebrow">리그 모집</div>
   <h2 style="font-size:clamp(26px,4vw,34px)">ON THE ICE 참여하기</h2>
@@ -515,13 +632,14 @@ const joinBlock = () => `<div class="join" id="join"><div class="wrap">
 </div></div>
 <dialog class="modal" id="joinModal"><div class="mhead"><h3>참가 신청</h3><button class="mx" id="joinClose" type="button" aria-label="닫기">✕</button></div>
   <form class="form" id="joinForm">
-    <div><label>신청 구분</label><select><option>리그 운영</option><option>팀 참가 (기존 리그)</option></select></div>
-    <div><label>리그 또는 팀 이름</label><input placeholder="예: 대경리그, 울브스"></div>
-    <div><label>지역·링크장</label><input placeholder="예: 대구실내빙상장"></div>
-    <div><label>팀 수 / 선수 수</label><input placeholder="예: 5팀 / 120명"></div>
-    <div><label>대표자 이름</label><input></div>
-    <div><label>대표자 연락처</label><input placeholder="휴대폰 또는 이메일"></div>
-    <label class="agree full"><input type="checkbox"> 신청 확인을 위한 개인정보(이름·연락처) 수집에 동의합니다.</label>
+    <div><label>신청 구분</label><select name="kind"><option value="league">리그 운영</option><option value="team">팀 참가 (기존 리그)</option></select></div>
+    <div><label>리그 또는 팀 이름</label><input name="name" maxlength="40" required placeholder="예: 대경리그, 울브스"></div>
+    <div><label>지역·링크장</label><input name="region" maxlength="60" placeholder="예: 대구실내빙상장"></div>
+    <div><label>팀 수 / 선수 수</label><input name="size" maxlength="40" placeholder="예: 5팀 / 120명"></div>
+    <div><label>대표자 이름</label><input name="rep" maxlength="20" required></div>
+    <div><label>대표자 연락처</label><input name="contact" maxlength="60" minlength="5" required placeholder="휴대폰 또는 이메일"></div>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="agree full"><input type="checkbox" name="agree" required> 신청 확인을 위한 개인정보(이름·연락처) 수집에 동의합니다. <a href="${link('privacy')}" target="_blank">처리방침 보기</a></label>
     <div class="full btns"><button class="btn line big" type="button" id="joinCancel">취소</button><button class="btn blue big" type="submit">신청하기</button></div>
   </form>
 </dialog>`;
