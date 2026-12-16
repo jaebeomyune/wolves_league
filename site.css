@@ -207,6 +207,14 @@ a.tm:hover { color: var(--primary); }
 .form .full { grid-column: 1 / -1; }
 .form .agree { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--grayDark); }
 .form .agree input { width: 18px; height: 18px; }
+.modal { margin: auto; border: 0; border-radius: 20px; padding: 28px; width: min(640px, calc(100% - 32px)); max-height: calc(100% - 32px); color: var(--black); box-shadow: 0 20px 60px rgba(17,24,39,.2); }
+.modal::backdrop { background: rgba(17,24,39,.45); }
+.modal .mhead { display: flex; align-items: center; justify-content: space-between; }
+.modal h3 { font-size: 24px; }
+.modal .mx { border: 0; background: var(--bg); width: 36px; height: 36px; border-radius: 50%; font-size: 16px; color: var(--gray); cursor: pointer; }
+.modal .form { margin-top: 20px; max-width: none; }
+.modal .btns { display: flex; gap: 10px; justify-content: flex-end; margin-top: 6px; }
+@media (max-width: 600px) { .modal { padding: 22px 18px; } .modal .btns .btn { flex: 1; } }
 
 footer { padding: 48px 0 64px; color: var(--gray); font-size: 14px; }
 footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }

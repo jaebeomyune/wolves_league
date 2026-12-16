@@ -425,6 +425,10 @@ const PAGES = {
   /* 리그 모집 (2026-12-11 별도 페이지: 메뉴·위 '리그 운영 신청'·리그 선택 바 '리그 모집 중') */
   async join() {
     $('main').innerHTML = joinBlock();
+    const m = $('joinModal');
+    $('joinOpen').onclick = () => m.showModal();
+    $('joinClose').onclick = $('joinCancel').onclick = () => m.close();
+    m.onclick = (e) => { if (e.target === m) m.close(); }; // 바깥 누르면 닫힘
     $('joinForm').onsubmit = (e) => { e.preventDefault(); alert('신청 접수는 준비 중입니다.'); };
   },
 
@@ -502,11 +506,14 @@ const joinBlock = () => `<div class="join" id="join"><div class="wrap">
     <div><b>전광판·기록지</b><span>태블릿 전광판으로 경기를 진행하고 기록지를 그대로 남깁니다.</span></div>
   </div>
   <div class="steps">
-    <div><b>참가 신청</b><span>리그 또는 팀 대표가 아래 양식으로 신청</span></div>
+    <div><b>참가 신청</b><span>리그 또는 팀 대표가 참가 신청 버튼으로 신청</span></div>
     <div><b>승인·자료 요청</b><span>ON THE ICE가 확인하고 팀원 명단을 요청</span></div>
     <div><b>명단 등록</b><span>이름·등번호를 등록하고 선수 계정 발급</span></div>
     <div><b>운영 시작</b><span>일정·결과·순위가 홈페이지와 앱에 공개</span></div>
   </div>
+  <button class="btn blue big" id="joinOpen" type="button" style="margin-top:40px">참가 신청</button>
+</div></div>
+<dialog class="modal" id="joinModal"><div class="mhead"><h3>참가 신청</h3><button class="mx" id="joinClose" type="button" aria-label="닫기">✕</button></div>
   <form class="form" id="joinForm">
     <div><label>신청 구분</label><select><option>리그 운영</option><option>팀 참가 (기존 리그)</option></select></div>
     <div><label>리그 또는 팀 이름</label><input placeholder="예: 대경리그, 울브스"></div>
@@ -515,6 +522,6 @@ const joinBlock = () => `<div class="join" id="join"><div class="wrap">
     <div><label>대표자 이름</label><input></div>
     <div><label>대표자 연락처</label><input placeholder="휴대폰 또는 이메일"></div>
     <label class="agree full"><input type="checkbox"> 신청 확인을 위한 개인정보(이름·연락처) 수집에 동의합니다.</label>
-    <div class="full"><button class="btn blue big" type="submit">참가 신청</button></div>
+    <div class="full btns"><button class="btn line big" type="button" id="joinCancel">취소</button><button class="btn blue big" type="submit">신청하기</button></div>
   </form>
-</div></div>`;
+</dialog>`;
