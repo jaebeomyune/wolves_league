@@ -229,7 +229,7 @@ const PAGES = {
         <div class="card panel"><h3>다가오는 경기 <a class="more" href="${link('schedule')}">전체</a></h3>
           <div>${up.slice(0, 6).map((g) => gameRow(g)).join('') || '<div class="empty">예정된 경기가 없습니다.</div>'}</div></div>
         <div class="card panel"><h3>순위 <span class="ctrl"><span class="tabs" id="stDiv"></span><a class="more" href="${link('standings')}">전체</a></span></h3>
-          <table><thead><tr><th></th><th class="l">팀</th><th>경기</th><th class="hide-s">승</th><th class="hide-s">무</th><th class="hide-s">패</th><th>득실</th><th>승점</th></tr></thead><tbody id="stBody"></tbody></table></div>
+          <table class="st"><thead><tr><th></th><th class="l">팀</th><th>경기</th><th class="hide-s">승</th><th class="hide-s">무</th><th class="hide-s">패</th><th>득실</th><th>승점</th></tr></thead><tbody id="stBody"></tbody></table></div>
       </div></section>
       <section>
         <div class="sh"><div><h2>선수 기록</h2><div class="sub">TOP 10</div></div>
@@ -356,7 +356,7 @@ const PAGES = {
     $('main').innerHTML = `<div class="wrap">
       <div class="ph1"><div class="crumb">${LEAGUE.name}</div><h1>순위</h1><div class="sub">종료된 경기 ${n}개 기준 · 승 3점, 무 1점 · 승점이 같으면 득실차, 다득점</div></div>
       <section style="padding-top:16px"><div class="sh"><span class="tabs" id="dv"></span></div>
-        <div class="card panel"><table><thead><tr><th></th><th class="l">팀</th><th>경기</th><th>승</th><th>무</th><th>패</th><th class="hide-s">득점</th><th class="hide-s">실점</th><th>득실</th><th>승점</th></tr></thead><tbody id="body"></tbody></table></div>
+        <div class="card panel"><table class="st"><thead><tr><th></th><th class="l">팀</th><th>경기</th><th>승</th><th>무</th><th>패</th><th class="hide-s">득점</th><th class="hide-s">실점</th><th>득실</th><th>승점</th></tr></thead><tbody id="body"></tbody></table></div>
       </section></div>`;
     const draw = () => {
       divTabs($('dv'), div, (v) => { div = v; draw(); });
