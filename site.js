@@ -30,7 +30,7 @@ const APP = PREVIEW ? '/' : '/app/'; // 로그인하면 쓰는 지금 서비스
 const ASSET = APP + 'assets/assets/';
 const params = new URLSearchParams(location.search);
 // card: 리그 선택 바 버튼 이름 (앱 로그인 리그 카드와 같음)
-const LEAGUES = [{ id: 'daegyeong', name: '대경리그', card: '대경리그 아이스하키', region: '대구', doc: 'public/league' }];
+const LEAGUES = [{ id: 'daegyeong', name: '대경리그', card: '대경리그 아이스하키', region: '대구', doc: 'public/league', yt: '@DK_Hockey_League' }]; // yt: 경기 영상 유튜브 채널
 const LEAGUE = LEAGUES.find((l) => l.id === params.get('league')) || LEAGUES[0];
 const link = (page, q = {}) => {
   const s = new URLSearchParams(q);
@@ -144,6 +144,40 @@ const gameRow = (g, showDate = true) => `<a class="row" href="${link('game', { i
     <div class="vs"><span class="tw">${emblem(g.home, 28)}<span class="t">${esc(g.home)}</span></span><i>vs</i><span class="tw">${emblem(g.away, 28)}<span class="t">${esc(g.away)}</span></span></div>
     ${g.done ? `<div class="sc">${g.h} : ${g.a}</div>` : `<div class="st">${g.venue ? esc(g.venue) : '예정'}</div>`}
     ${divTag(g)}</a>`;
+/* ---------- 경기 영상 (2026-12-17) ----------
+   videos.json = 리그 유튜브 채널 최신 영상 [{id, t(제목), at(올린 날)}], 홈페이지 저장소에서 GitHub가 30분마다 만듦 (tools/videos_workflow.yml)
+   제목이 '261216 D2 이글스vs레드데빌스' 꼴이면 그 경기를 찾아 날짜·디비전·점수를 붙임 */
+function videoGame(v) {
+  const m = v.t.match(/^(\d{2})(\d{2})(\d{2})\s*(.*)$/);
+  if (!m) return null;
+  const date = `20${m[1]}-${m[2]}-${m[3]}`, rest = m[4];
+  const div = /\bD2\b/i.test(rest) ? 2 : /\bD1\b/i.test(rest) ? 1 : 0;
+  const [a, b] = rest.split(/\s*vs\.?\s*/i);
+  if (!b) return null;
+  const ta = a.trim().split(/\s+/).pop(), tb = b.trim().split(/\s+/)[0];
+  const club = (t) => t.replace(/ D2$/, '');
+  const has = (t, short) => club(t).includes(short);
+  return L.games.find((g) => g.date === date && (!div || !L.hasDivs || gameDiv(g) === div)
+    && ((has(g.home, ta) && has(g.away, tb)) || (has(g.home, tb) && has(g.away, ta)))) || null;
+}
+async function drawVideos() {
+  let list = [];
+  try { list = await (await fetch(`${BASE}videos.json?t=${Math.floor(Date.now() / 60000)}`)).json(); } catch { return; }
+  if (!Array.isArray(list) || !list.length) return;
+  $('vids').innerHTML = list.slice(0, 4).map((v) => {
+    const g = videoGame(v);
+    const top = g ? `<span>${md(g.date)}${g.time ? ' ' + g.time : ''}</span>${divTag(g)}` : `<span>${md(v.at)}</span>`;
+    const title = g ? (g.done ? `${esc(g.home)} <b>${g.h} : ${g.a}</b> ${esc(g.away)}` : `${esc(g.home)} vs ${esc(g.away)}`) : esc(v.t);
+    return `<div class="card vid" data-id="${esc(v.id)}"><div class="th"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt=""><span class="play"></span></div>
+      <div class="vb"><div class="top">${top}</div><div class="vt">${title}</div></div></div>`;
+  }).join('');
+  $('vidSec').hidden = false;
+  $('vids').onclick = (e) => {
+    const c = e.target.closest('.vid'), th = c?.querySelector('.th');
+    if (!th || th.querySelector('iframe')) return;
+    th.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${c.dataset.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  };
+}
 const doneGames = () => L.games.filter((g) => g.done).sort((a, b) => when(b).localeCompare(when(a)));
 const upGames = () => L.games.filter((g) => !g.done && g.date >= today()).sort((a, b) => when(a).localeCompare(when(b)));
 
@@ -225,6 +259,10 @@ const PAGES = {
         <div class="sh"><h2>최근 경기 결과</h2><a class="more" href="${link('schedule')}">전체 일정·결과</a></div>
         <div class="results">${done.slice(0, 8).map(resultCard).join('') || '<div class="card empty" style="grid-column:1/-1">아직 끝난 경기가 없습니다.</div>'}</div>
       </section>
+      <section style="padding-top:0" id="vidSec" hidden>
+        <div class="sh"><h2>경기 영상</h2><a class="more" target="_blank" rel="noopener" href="https://www.youtube.com/${LEAGUE.yt || ''}">유튜브 채널</a></div>
+        <div class="results" id="vids"></div>
+      </section>
       <section style="padding-top:0"><div class="two">
         <div class="card panel"><h3>다가오는 경기 <a class="more" href="${link('schedule')}">전체</a></h3>
           <div>${up.slice(0, 6).map((g) => gameRow(g)).join('') || '<div class="empty">예정된 경기가 없습니다.</div>'}</div></div>
@@ -242,6 +280,7 @@ const PAGES = {
       </section>
     </div>
 `;
+    if (LEAGUE.yt) drawVideos();
     let stDiv = 1, psDiv = 1, psKind = 'pts';
     const drawSt = () => {
       divTabs($('stDiv'), stDiv, (v) => { stDiv = v; drawSt(); });
