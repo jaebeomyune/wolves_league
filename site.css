@@ -110,6 +110,15 @@ a.card:hover { box-shadow: 0 4px 18px rgba(30, 41, 59, .10); }
 .vid .top { display: flex; justify-content: space-between; color: var(--gray); font-size: 13px; margin-bottom: 8px; gap: 8px; }
 .vid .vt { font-size: 15px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .vid .vt b { color: var(--primary); }
+.vmodal { margin: auto; border: 0; padding: 0; background: transparent; width: min(1200px, calc(100% - 32px), calc((100vh - 120px) * 16 / 9)); max-width: none; overflow: visible; }
+.vmodal::backdrop { background: rgba(0, 0, 0, .8); }
+.vmodal .vhead { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; color: #fff; }
+.vmodal .vtt { font-size: 17px; font-weight: 700; }
+.vmodal .vtt b { color: #fff; }
+.vmodal .vx { flex: none; border: 0; background: rgba(255, 255, 255, .15); color: #fff; width: 40px; height: 40px; border-radius: 50%; font-size: 16px; cursor: pointer; }
+.vmodal .vx:hover { background: rgba(255, 255, 255, .3); }
+.vmodal .vbox { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 14px; overflow: hidden; }
+.vmodal .vbox iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .side { display: flex; align-items: center; gap: 10px; padding: 5px 0; }
 .side .n { flex: 1; font-weight: 500; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .side .s { font-size: 22px; font-weight: 700; min-width: 24px; text-align: right; }

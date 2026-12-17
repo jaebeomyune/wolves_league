@@ -172,10 +172,21 @@ async function drawVideos() {
       <div class="vb"><div class="top">${top}</div><div class="vt">${title}</div></div></div>`;
   }).join('');
   $('vidSec').hidden = false;
+  // 누르면 화면 가운데 크게 (바깥·X·ESC로 닫으면 영상도 멈춤)
   $('vids').onclick = (e) => {
-    const c = e.target.closest('.vid'), th = c?.querySelector('.th');
-    if (!th || th.querySelector('iframe')) return;
-    th.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${c.dataset.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    const c = e.target.closest('.vid');
+    if (!c) return;
+    let d = $('vmodal');
+    if (!d) {
+      document.body.insertAdjacentHTML('beforeend', `<dialog class="vmodal" id="vmodal"><div class="vhead"><div class="vtt" id="vmTitle"></div>
+        <button class="vx" type="button" aria-label="닫기">✕</button></div><div class="vbox" id="vmBox"></div></dialog>`);
+      d = $('vmodal');
+      d.addEventListener('close', () => { $('vmBox').innerHTML = ''; });
+      d.onclick = (ev) => { if (ev.target === d || ev.target.closest('.vx')) d.close(); };
+    }
+    $('vmTitle').innerHTML = c.querySelector('.vt').innerHTML;
+    $('vmBox').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${c.dataset.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    d.showModal();
   };
 }
 const doneGames = () => L.games.filter((g) => g.done).sort((a, b) => when(b).localeCompare(when(a)));
