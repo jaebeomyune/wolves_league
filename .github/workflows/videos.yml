@@ -17,9 +17,20 @@ jobs:
       - name: 유튜브 채널 최신 영상 받기
         run: |
           python3 - <<'PY'
-          import json, os, urllib.request, xml.etree.ElementTree as ET
+          import json, os, sys, time, urllib.request, xml.etree.ElementTree as ET
           CH = 'UCMQm6FSX0N8NdVoVf6aFRqw'  # 대경 아이스하키 리그 (@DK_Hockey_League)
-          x = urllib.request.urlopen(f'https://www.youtube.com/feeds/videos.xml?channel_id={CH}', timeout=30).read()
+          # 유튜브 RSS가 가끔 503을 줌 → 3번까지 다시 해 보고, 그래도 안 되면 기존 목록 그대로 두고 성공으로 끝냄
+          x = None
+          for i in range(3):
+              try:
+                  x = urllib.request.urlopen(f'https://www.youtube.com/feeds/videos.xml?channel_id={CH}', timeout=30).read()
+                  break
+              except Exception as err:
+                  print('RSS 실패', i + 1, err)
+                  time.sleep(20)
+          if x is None:
+              print('유튜브 응답 없음, 기존 목록 유지')
+              sys.exit(0)
           ns = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015'}
           vids = [{'id': e.find('yt:videoId', ns).text, 't': e.find('a:title', ns).text.strip(), 'at': e.find('a:published', ns).text[:10]}
                   for e in ET.fromstring(x).findall('a:entry', ns)]
