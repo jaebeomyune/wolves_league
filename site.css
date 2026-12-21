@@ -243,7 +243,7 @@ a.tm:hover { color: var(--primary); }
 .modal .btns { display: flex; gap: 10px; justify-content: flex-end; margin-top: 6px; }
 @media (max-width: 600px) { .modal { padding: 22px 18px; } .modal .btns .btn { flex: 1; } }
 
-footer { padding: 48px 0 64px; color: var(--gray); font-size: 14px; }
+footer { padding: 48px 0 64px; color: var(--gray); font-size: 14px; background: var(--white); border-top: 1px solid var(--bgDark); }
 footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 footer b { color: var(--black); font-size: 16px; display: block; margin-bottom: 6px; }
 footer .links { display: flex; gap: 20px; }
