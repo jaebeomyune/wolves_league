@@ -86,6 +86,13 @@ function parse(m) {
   const byId = new Map(players.map((p) => [p.id, p]));
   return { teams: m.teams || [], div2, players, games, divOf, byId, hasDivs: div2.length > 0 };
 }
+// 공개 기록: 본 문서(팀·선수) + 경기마다 games/{ID} (2026-12-24). 경기 문서가 없으면 예전 matches
+async function loadLeague() {
+  const [m, gs] = await Promise.all([getDoc(doc(db, LEAGUE.doc)), getDocs(collection(db, LEAGUE.doc, 'games'))]);
+  const d = m.data() || {};
+  if (!gs.empty) d.matches = gs.docs.map((x) => x.data()).sort((a, b) => `${a.date} ${a.time || ''} ${a.id}`.localeCompare(`${b.date} ${b.time || ''} ${b.id}`));
+  return parse(d);
+}
 const pl = (id) => L.byId.get(id);
 const pname = (id, no) => { const p = pl(id); return p ? `#${p.no} ${esc(p.name)}` : (no ? `#${no}` : '(선수 기록 없음)'); };
 const gameDiv = (g) => L.divOf(g.home);
@@ -233,7 +240,7 @@ export function start(page) {
       return;
     }
     try {
-      if (!['news', 'join', 'admin', 'privacy', 'terms'].includes(page)) L = parse((await getDoc(doc(db, LEAGUE.doc))).data() || {});
+      if (!['news', 'join', 'admin', 'privacy', 'terms'].includes(page)) L = await loadLeague();
       await PAGES[page]();
     } catch (e) {
       console.error(e);
