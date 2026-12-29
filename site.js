@@ -275,7 +275,7 @@ const PAGES = {
         <span class="sub">${L.hasDivs ? '디비전 1·2 · ' : ''}${L.teams.length}팀</span></div>
       <section>
         <div class="sh"><h2>최근 경기 결과</h2><a class="more" href="${link('schedule')}">전체 일정·결과</a></div>
-        <div class="results">${done.slice(0, 8).map(resultCard).join('') || '<div class="card empty" style="grid-column:1/-1">아직 끝난 경기가 없습니다.</div>'}</div>
+        <div class="results">${done.slice(0, 4).map(resultCard).join('') || '<div class="card empty" style="grid-column:1/-1">아직 끝난 경기가 없습니다.</div>'}</div>
       </section>
       <section style="padding-top:0" id="vidSec" hidden>
         <div class="sh"><h2>경기 영상</h2><a class="more" target="_blank" rel="noopener" href="https://www.youtube.com/${LEAGUE.yt || ''}">유튜브 채널</a></div>
