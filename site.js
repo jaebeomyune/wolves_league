@@ -95,6 +95,7 @@ async function loadLeague() {
 }
 const pl = (id) => L.byId.get(id);
 const pname = (id, no) => { const p = pl(id); return p ? `#${p.no} ${esc(p.name)}` : (no ? `#${no}` : '(선수 기록 없음)'); };
+const assists = (e) => [e.a, e.a2].filter((x) => x != null); // 어시스트 0~2명 (2026-12-31)
 const gameDiv = (g) => L.divOf(g.home);
 
 function standings(div) {
@@ -118,7 +119,7 @@ function pstats(div) {
     if (gameDiv(g) !== div) continue;
     for (const e of g.ev) {
       const s = r.get(e.s); if (s) { s.g++; s.seen ??= e.t; }
-      if (e.a != null) { const x = r.get(e.a); if (x) { x.a++; x.seen ??= e.t; } }
+      for (const id of assists(e)) { const x = r.get(id); if (x) { x.a++; x.seen ??= e.t; } }
     }
     for (const e of g.pen) { const s = r.get(e.pl); if (s) { s.pim += e.mins; s.seen ??= e.t; } }
     if (g.done) for (const [t, ids] of Object.entries(g.att)) for (const id of ids) { const s = r.get(id); if (s) { s.gp++; s.seen ??= t; } }
@@ -389,13 +390,13 @@ const PAGES = {
       <section style="padding-top:0"><div class="two">
         <div class="card panel"><h3>득점</h3>
           ${goals.length ? byPer(goals, (e) => `<div class="ev"><span class="tmn">${esc(e.min || '')}</span>${emblem(e.t, 26)}
-            <span class="who"><b>${pname(e.s)}</b>${e.a ? `<small>어시 ${pname(e.a)}</small>` : ''}</span></div>`) : ''}
+            <span class="who"><b>${pname(e.s)}</b>${assists(e).length ? `<small>어시 ${assists(e).map((id) => pname(id)).join(', ')}</small>` : ''}</span></div>`) : ''}
           ${g.hx + g.ax ? `<div class="ev"><span class="who" style="color:var(--gray)">득점자 기록이 없는 골 ${g.hx ? esc(g.home) + ' ' + g.hx : ''}${g.hx && g.ax ? ', ' : ''}${g.ax ? esc(g.away) + ' ' + g.ax : ''}</span></div>` : ''}
           ${!goals.length && !(g.hx + g.ax) ? '<div class="empty">득점이 없습니다.</div>' : ''}
         </div>
         <div class="card panel"><h3>반칙</h3>
           ${g.pen.length ? byPer([...g.pen].sort((a, b) => a.p - b.p || (a.min || '').localeCompare(b.min || '')), (e) => `<div class="ev"><span class="tmn">${esc(e.min || '')}</span>${emblem(e.t, 26)}
-            <span class="who"><b>${pname(e.pl, e.no)}</b><small>${esc(e.what || '반칙')}</small></span><span class="pm">${e.mins}분</span></div>`) : '<div class="empty">반칙이 없습니다.</div>'}
+            <span class="who"><b>${!e.pl && !e.no ? '팀 반칙' : pname(e.pl, e.no)}</b><small>${esc(e.what || '반칙')}</small></span><span class="pm">${e.mins}분</span></div>`) : '<div class="empty">반칙이 없습니다.</div>'}
           ${saves.length ? `<h3 style="margin-top:24px">골리 세이브</h3>${saves.map((s) => `<div class="ev">${emblem(s.t, 26)}<span class="who"><b>${pname(s.pl)}</b><small>${(s.sp || []).map((v, i) => `${i + 1}P ${v}`).join(' · ')}</small></span><span class="sc" style="font-weight:700">${(s.sp || []).reduce((a, b) => a + (+b || 0), 0)}</span></div>`).join('')}` : ''}
         </div>
       </div></section>
