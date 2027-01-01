@@ -317,7 +317,13 @@ footer .links { display: flex; gap: 20px; }
   .mnav b { min-width: 110px; font-size: 19px; }
 }
 /* PC: 리그 운영 신청·로그인 버튼 사이는 좁게 */
-@media (min-width: 1001px) { #loginBtn { margin-left: -28px; } }
+@media (min-width: 1001px) {
+  #loginBtn { margin-left: -28px; }
+  /* PC 메뉴(홈~리그 모집)는 화면 가운데 (2027-01-02) */
+  header .wrap { position: relative; }
+  nav { position: absolute; left: 50%; transform: translateX(-50%); }
+  #joinBtn { margin-left: auto; }
+}
 
 /* 참가 신청 함정 칸·처리방침 링크 (2026-12-16) */
 .form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
