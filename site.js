@@ -265,7 +265,7 @@ export function start(page) {
 
 /* ---------- 페이지 ---------- */
 const PAGES = {
-  /* 홈: 플랫폼 소개 + 리그 요약 + 리그 모집 */
+  /* 홈: 플랫폼 소개 + 고른 리그의 숫자·경기·순위·기록·소식 */
   async home() {
     const done = doneGames(), up = upGames();
     $('main').innerHTML = `
@@ -275,18 +275,18 @@ const PAGES = {
         <h1>경기 기록과 순위, <br>선수 기록을 한곳에서</h1>
         <p>ON THE ICE는 경기 기록과 선수 개인 기록을 쉽게 관리할 수 있습니다.</p>
       </div>
-      <div class="nums">
-        <div class="num"><div class="v">${LEAGUES.length}</div><div class="l">참여 리그</div></div>
-        <div class="num"><div class="v">${L.teams.length}</div><div class="l">참여 팀</div></div>
-        <div class="num"><div class="v">${L.players.length}</div><div class="l">등록 선수</div></div>
-        <div class="num"><div class="v">${done.length}</div><div class="l">기록된 경기</div></div>
-      </div>
     </div></div>
     <div class="wrap">
       <div class="leagues">${LEAGUES.map((l) => `<a class="lg ${l === LEAGUE ? 'on' : ''}" href="${BASE}?league=${l.id}#league">${l.card}</a>`).join('')}
         <a class="lg wait" href="${link('join')}">리그 모집 중</a></div>
       <div class="league-title" id="league"><h2>${LEAGUE.name}</h2><span class="tag">2026~2027 시즌</span>
-        <span class="sub">${L.hasDivs ? '디비전 1·2 · ' : ''}${L.teams.length}팀</span></div>
+        ${L.hasDivs ? '<span class="sub">디비전 1·2</span>' : ''}</div>
+      <div class="nums">
+        <div class="num"><div class="v">${L.teams.length}</div><div class="l">참여 팀</div></div>
+        <div class="num"><div class="v">${L.players.length}</div><div class="l">등록 선수</div></div>
+        <div class="num"><div class="v">${done.length}</div><div class="l">기록된 경기</div></div>
+        <div class="num"><div class="v">${up.length}</div><div class="l">남은 경기</div></div>
+      </div>
       <section>
         <div class="sh"><h2>최근 경기 결과</h2><a class="more" href="${link('schedule')}">전체 일정·결과</a></div>
         <div class="results">${done.slice(0, 4).map(resultCard).join('') || '<div class="card empty" style="grid-column:1/-1">아직 끝난 경기가 없습니다.</div>'}</div>
