@@ -216,7 +216,20 @@ function frame(page) {
     <div><b>ON THE ICE</b>스포츠 리그 플랫폼</div>
     <div class="links"><a href="${link('join')}">리그 모집</a><a href="${link('terms')}">이용약관</a><a href="${link('privacy')}"><b>개인정보처리방침</b></a><a href="${link('admin')}">운영자 로그인</a></div>
   </div></footer>`);
-  $('menuBtn').onclick = () => $('nav').classList.toggle('open');
+  // 폰 메뉴: 햄버거로 열고, 햄버거·바깥(어두운 배경)·헤더 빈 곳·ESC로 닫음 (2027-01-02)
+  const dim = document.createElement('div');
+  dim.className = 'menu-dim';
+  document.body.append(dim);
+  const menu = (on) => {
+    $('nav').classList.toggle('open', on);
+    dim.classList.toggle('open', on);
+    $('menuBtn').setAttribute('aria-expanded', on);
+  };
+  $('menuBtn').onclick = (e) => { e.stopPropagation(); menu(!$('nav').classList.contains('open')); };
+  dim.onclick = () => menu(false);
+  $('nav').closest('header').onclick = (e) => { if (!e.target.closest('nav')) menu(false); };
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') menu(false); });
+  addEventListener('pageshow', (e) => { if (e.persisted) menu(false); }); // 뒤로 가기로 돌아왔을 때 열린 채로 남지 않게
 }
 
 function gate(title, sub, btn = '로그인') {

@@ -251,6 +251,8 @@ footer .links { display: flex; gap: 20px; }
 .gate { min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; color: var(--gray); padding: 40px 20px; }
 .gate b { color: var(--black); font-size: 20px; }
 
+.menu-dim { display: none; }
+
 /* 태블릿 */
 @media (max-width: 1000px) {
   .wrap { padding: 0 20px; }
@@ -258,6 +260,7 @@ footer .links { display: flex; gap: 20px; }
   .menu { display: inline-flex; order: 3; }
   nav { display: none; position: absolute; top: 64px; left: 0; right: 0; background: #fff; flex-direction: column; gap: 0; padding: 8px 20px 16px; border-bottom: 1px solid var(--grayLighter); box-shadow: 0 8px 16px rgba(30,41,59,.06); }
   nav.open { display: flex; }
+  .menu-dim.open { display: block; position: fixed; inset: 0; z-index: 19; background: rgba(30,41,59,.4); cursor: pointer; touch-action: none; }
   nav a { padding: 12px 0; font-size: 17px; }
   header .wrap > .btn { height: 40px; padding: 0 16px; }
   #joinBtn { margin-left: auto; }
