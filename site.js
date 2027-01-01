@@ -272,7 +272,7 @@ const PAGES = {
     <div class="wrap">
       <div class="leagues">${LEAGUES.map((l) => `<a class="lg ${l === LEAGUE ? 'on' : ''}" href="${BASE}?league=${l.id}#league">${l.card}</a>`).join('')}
         <a class="lg wait" href="${link('join')}">리그 모집 중</a></div>
-      <div class="league-title" id="league"><h2>${LEAGUE.name}</h2><span class="tag">2026 시즌</span>
+      <div class="league-title" id="league"><h2>${LEAGUE.name}</h2><span class="tag">2026~2027 시즌</span>
         <span class="sub">${L.hasDivs ? '디비전 1·2 · ' : ''}${L.teams.length}팀</span></div>
       <section>
         <div class="sh"><h2>최근 경기 결과</h2><a class="more" href="${link('schedule')}">전체 일정·결과</a></div>
