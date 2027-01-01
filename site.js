@@ -205,7 +205,7 @@ function frame(page) {
   document.body.insertAdjacentHTML('afterbegin', `
     ${PREVIEW ? '<div class="draft"><b>초안</b>새 홈페이지 미리보기 · 최고관리자만 보임 · 지금 사이트에는 반영되지 않음</div>' : ''}
     <header><div class="wrap">
-      <a class="logo" href="${link('')}"><img src="${ASSET}figma/logo_ring.svg" alt="">ON THE ICE</a>
+      <a class="logo" href="${link('')}"><img src="${ASSET}logo/logo.svg" alt="ON THE ICE"></a>
       <nav id="nav">${nav.map(([p, l]) => `<a href="${link(p)}" class="${p === page || (!p && page === 'home') ? 'on' : ''}">${l}</a>`).join('')}
 </nav>
       <a class="btn line" id="joinBtn" href="${link('join')}"><span class="hide-s">리그&nbsp;</span>운영 신청</a>
