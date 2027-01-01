@@ -260,7 +260,7 @@ const PAGES = {
       <div>
         <div class="eyebrow">스포츠 리그 플랫폼</div>
         <h1>경기 기록과 순위, <br>선수 기록을 한곳에서</h1>
-        <p>온디아이스는 경기 기록과 선수 개인 기록을 쉽게 관리할 수 있습니다.</p>
+        <p>ON THE ICE는 경기 기록과 선수 개인 기록을 쉽게 관리할 수 있습니다.</p>
       </div>
       <div class="nums">
         <div class="num"><div class="v">${LEAGUES.length}</div><div class="l">참여 리그</div></div>
