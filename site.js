@@ -495,12 +495,12 @@ const PAGES = {
 
   /* 이용약관 (2026-12-16) */
   async terms() {
-    $('main').innerHTML = `<div class="wrap"><div class="ph1"><div class="crumb">ON THE ICE</div><h1>이용약관</h1></div><div class="card doc">${TERMS}</div></div>`;
+    $('main').innerHTML = `<div class="wrap"><div class="ph1"><div class="crumb">ON THE ICE</div><h1>이용약관</h1></div><div class="card doc">${await legalHtml('terms', TERMS)}</div></div>`;
   },
 
   /* 개인정보처리방침 (2026-12-16) */
   async privacy() {
-    $('main').innerHTML = `<div class="wrap"><div class="ph1"><div class="crumb">ON THE ICE</div><h1>개인정보처리방침</h1></div><div class="card doc">${PRIVACY}</div></div>`;
+    $('main').innerHTML = `<div class="wrap"><div class="ph1"><div class="crumb">ON THE ICE</div><h1>개인정보처리방침</h1></div><div class="card doc">${await legalHtml('privacy', PRIVACY)}</div></div>`;
   },
 
   /* 운영자 (2026-12-16, /admin/): 플랫폼 관리. 지금은 최고관리자만, 참가 신청 목록 */
@@ -651,6 +651,17 @@ async function newsCards(el, n) {
     getDoc(doc(db, 'news', x.id, 'imgs', m[1])).then((s) => { const v = s.data()?.img; if (v) ph.style.backgroundImage = `url(data:image/jpeg;base64,${v})`; }).catch(() => {});
   }
   for (const x of docs.slice(6)) document.getElementById('ph_' + x.id)?.remove();
+}
+
+/* ---------- 약관 글: 관리자가 앱 더보기에서 고친 서버 글(public/terms·privacy)이 있으면 그것, 없으면 아래 글 (2027-01-02, 제목 규칙은 앱 legal.dart와 같음) ---------- */
+async function legalHtml(key, base) {
+  try {
+    const t = (await getDoc(doc(db, 'public', key))).data()?.body;
+    if (!t || !t.trim()) return base;
+    return t.split('\n').map((l) => l.trim()).filter(Boolean).map((l) =>
+      /^(제\s*\d+\s*조(의\s*\d+)?\s*\(.*\)|부칙)$/.test(l) ? `<h3>${esc(l)}</h3>`
+        : l.startsWith('- ') ? `<p class="sub">${esc(l.slice(2))}</p>` : `<p>${esc(l)}</p>`).join('\n');
+  } catch (e) { console.error(e); return base; }
 }
 
 /* ---------- 이용약관·개인정보 처리방침 (tools/legal.py가 만듦, 직접 고치지 말 것) ---------- */
