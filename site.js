@@ -201,7 +201,7 @@ const doneGames = () => L.games.filter((g) => g.done).sort((a, b) => when(b).loc
 const upGames = () => L.games.filter((g) => !g.done && g.date >= today()).sort((a, b) => when(a).localeCompare(when(b)));
 
 function frame(page) {
-  const nav = [['', '홈'], ['schedule', '일정·결과'], ['standings', '순위'], ['stats', '기록'], ['news', '뉴스'], ['join', '리그 모집']];
+  const nav = [['', '홈'], ['schedule', '일정·결과'], ['standings', '순위'], ['stats', '기록'], ['news', '뉴스'], ['about', '서비스 소개'], ['join', '리그 모집']];
   document.body.insertAdjacentHTML('afterbegin', `
     ${PREVIEW ? '<div class="draft"><b>초안</b>새 홈페이지 미리보기 · 최고관리자만 보임 · 지금 사이트에는 반영되지 않음</div>' : ''}
     <header><div class="wrap">
@@ -214,7 +214,7 @@ function frame(page) {
     </div></header>`);
   document.body.insertAdjacentHTML('beforeend', `<footer><div class="wrap">
     <div><b>ON THE ICE</b>스포츠 리그 플랫폼</div>
-    <div class="links"><a href="${link('join')}">리그 모집</a><a href="${link('terms')}">이용약관</a><a href="${link('privacy')}"><b>개인정보처리방침</b></a><a href="${link('admin')}">운영자 로그인</a></div>
+    <div class="links"><a href="${link('about')}">서비스 소개</a><a href="${link('join')}">리그 모집</a><a href="${link('terms')}">이용약관</a><a href="${link('privacy')}"><b>개인정보처리방침</b></a><a href="${link('admin')}">운영자 로그인</a></div>
   </div></footer>`);
   // 폰 메뉴: 햄버거로 열고, 햄버거·바깥(어두운 배경)·헤더 빈 곳·ESC로 닫음 (2027-01-02)
   const dim = document.createElement('div');
@@ -254,7 +254,7 @@ export function start(page) {
       return;
     }
     try {
-      if (!['news', 'join', 'admin', 'privacy', 'terms'].includes(page)) L = await loadLeague();
+      if (!['news', 'about', 'join', 'admin', 'privacy', 'terms'].includes(page)) L = await loadLeague();
       await PAGES[page]();
     } catch (e) {
       console.error(e);
@@ -547,6 +547,17 @@ const PAGES = {
     draw();
   },
 
+  /* 서비스 소개 (2027-01-02): 플랫폼 장점을 한 페이지에. 신청은 리그 모집에서 */
+  async about() {
+    $('main').innerHTML = aboutBlock();
+    try { // 운영 사례 숫자. 못 받아도 소개 글은 그대로 보임
+      L = await loadLeague();
+      const v = [[L.teams.length, '참여 팀'], [L.players.length, '등록 선수'], [doneGames().length, '기록된 경기'], [upGames().length, '남은 경기']];
+      $('abNums').innerHTML = v.map(([n, l]) => `<div class="num"><div class="v">${n}</div><div class="l">${l}</div></div>`).join('');
+      $('abNums').hidden = false;
+    } catch (e) { console.error(e); }
+  },
+
   /* 리그 모집 (2026-12-11 별도 페이지: 메뉴·위 '리그 운영 신청'·리그 선택 바 '리그 모집 중') */
   async join() {
     $('main').innerHTML = joinBlock();
@@ -833,16 +844,75 @@ function adminLogin() {
   };
 }
 
+/* 서비스 소개 (2027-01-02). 화면 그림은 사진이 아니라 HTML로 그린 예시(가상의 팀·이름) */
+const abTable = () => `<table class="ab-t"><thead><tr><th></th><th class="l">팀</th><th>승</th><th>무</th><th>패</th><th>득실</th><th>승점</th></tr></thead><tbody>
+  ${[['블루웨이브', 4, 1, 1, '+9', 13], ['레드폭스', 3, 1, 2, '+4', 10], ['화이트베어', 2, 1, 3, '-3', 7], ['그린호크', 1, 1, 4, '-10', 4]]
+    .map(([t, ...v], i) => `<tr><td>${i + 1}</td><td class="l"><b>${t}</b></td>${v.map((x, j) => `<td${j === 4 ? ' class="p"' : ''}>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const abPhone = () => `<div class="ab-phone"><div class="ab-me"><b>홍길동</b><small>#10 · 블루웨이브</small></div>
+  <div class="ab-four">${[[6, '경기'], [5, '골'], [4, '어시'], [9, '포인트']].map(([v, l]) => `<div><b>${v}</b><small>${l}</small></div>`).join('')}</div>
+  <div class="ab-box"><b>이번주 경기</b><div class="ab-line"><span>토 21:00</span><span>블루웨이브 vs 레드폭스</span></div></div>
+  <div class="ab-box"><b>리그 TOP 3</b>${[['홍길동', 9], ['김철수', 7], ['이영수', 6]].map(([n, v], i) => `<div class="ab-line"><span>${i + 1}&nbsp; ${n}</span><span class="p">${v}</span></div>`).join('')}</div></div>`;
+const abBoard = () => `<div class="ab-board"><div class="t"><small>HOME</small><b>2</b></div><div class="c"><b>12:34</b><small>2P</small></div><div class="t"><small>AWAY</small><b>1</b></div>
+  <table><thead><tr><th></th><th>1P</th><th>2P</th><th>3P</th><th>TOT</th></tr></thead><tbody><tr><td>HOME</td><td>1</td><td>1</td><td></td><td>2</td></tr><tr><td>AWAY</td><td>0</td><td>1</td><td></td><td>1</td></tr></tbody></table></div>`;
+const abGame = () => `<div class="ab-win"><div class="ab-score"><b>블루웨이브</b><strong>3 : 2</strong><b>레드폭스</b></div>
+  ${[['1P', '홍길동', '어시 김철수'], ['2P', '이영수', '어시 홍길동'], ['3P', '홍길동', '어시 김철수, 이영수']].map(([p, n, a]) => `<div class="ab-line"><span>${p}&nbsp; <b>${n}</b></span><span>${a}</span></div>`).join('')}
+  <div class="ab-to">순위와 개인 기록에 바로 반영</div></div>`;
+const aboutBlock = () => {
+  const feats = [
+    ['경기 기록만 넣으면 순위까지 정리됩니다', '득점, 어시스트, 반칙을 입력하면 팀 순위와 선수 개인 기록이 함께 바뀝니다. 승점을 따로 계산하거나 표를 다시 만들 필요가 없습니다.', abGame()],
+    ['로그인 없이 보는 리그 홈페이지', '일정과 결과, 순위, 선수 기록, 뉴스를 누구나 볼 수 있습니다. 주소만 보내면 가족과 지인도 바로 확인합니다.', `<div class="ab-win"><div class="ab-bar"><i></i><i></i><i></i><span>ontheice.co.kr</span></div>${abTable()}</div>`],
+    ['선수마다 갖는 개인 계정', '선수는 앱에서 내 기록과 이번주 경기를 확인하고 팀 게시판에서 이야기를 나눕니다.', abPhone()],
+    ['태블릿으로 쓰는 전광판과 기록지', '경기 시계, 피리어드별 점수, 반칙 시간을 태블릿 한 대로 진행합니다. 전광판에 남긴 득점과 반칙은 경기 기록지로 정리됩니다.', abBoard()],
+  ];
+  const cards = (list) => list.map(([t, d]) => `<div><b>${t}</b><span>${d}</span></div>`).join('');
+  return `<div class="ab">
+  <div class="hero"><div class="wrap ab-hero">
+    <div><div class="eyebrow">서비스 소개</div>
+      <h1>리그 운영, <br>기록부터 공개까지 한&nbsp;번에</h1>
+      <p>경기 기록, 순위, 선수 기록, 리그 홈페이지와 앱을 ON THE ICE 하나로 운영하세요. 아이스하키 외 다른 종목의 리그도 신청을 받습니다.</p>
+      <div class="btns"><a class="btn blue big" href="${link('join')}">리그 모집 보기</a><a class="btn line big" href="${BASE}?league=${LEAGUE.id}#league">운영 중인 리그 보기</a></div></div>
+    <div class="ab-shot"><div class="ab-win"><div class="ab-bar"><i></i><i></i><i></i><span>ontheice.co.kr</span></div>${abTable()}</div>${abPhone()}</div>
+  </div></div>
+  <div class="wrap">
+    <section><div class="sh"><h2>리그를 운영하며 이런 점이 불편하셨나요?</h2></div>
+      <div class="feat three">${cards([
+    ['종이로만 남는 기록지', '지난 경기를 찾아보려면 사진첩이나 서류철을 뒤져야 합니다.'],
+    ['매번 직접 계산하는 순위', '경기가 끝날 때마다 승점과 득실을 다시 계산해 표를 고칩니다.'],
+    ['대화방에 묻히는 일정', '경기 시간과 장소를 묻는 질문이 계속 반복됩니다.']])}</div></section>
+    <section class="ab-feats"><div class="sh"><h2>ON THE ICE로 이렇게 바뀝니다</h2></div>
+      ${feats.map(([t, d, m]) => `<div class="ab-row"><div class="ab-txt"><h3>${t}</h3><p>${d}</p></div><div class="ab-pic" aria-hidden="true">${m}</div></div>`).join('')}
+      <p class="ab-note">화면 속 팀과 이름, 기록은 예시입니다.</p></section>
+    <section><div class="sh"><h2>경기가 없는 날에도 즐길 거리가 있습니다</h2></div>
+      <div class="feat">${cards([
+    ['경기 예측', '최다 득점자, 첫 골 주인공, 경기 결과를 맞히고 랭킹을 겨룹니다.'],
+    ['팀 게시판', '같은 팀 선수끼리만 글과 댓글을 주고받습니다.'],
+    ['리그 뉴스', '경기 결과와 리그 소식을 사진과 함께 기사로 전합니다.'],
+    ['경기 영상', '리그 유튜브 채널의 경기 영상을 홈페이지에서 바로 봅니다.']])}</div></section>
+    <section><div class="sh"><h2>누가 쓰면 좋을까요?</h2></div>
+      <div class="feat">${cards([
+    ['리그 운영자', '일정, 결과, 순위, 공지를 한곳에서 관리합니다.'],
+    ['팀', '팀 성적과 선수 기록을 한눈에 보고 게시판으로 소통합니다.'],
+    ['선수', '시즌 동안 쌓인 내 경기, 골, 어시스트를 확인합니다.'],
+    ['심판·기록원', '배정된 경기를 모아 보고 전용 게시판을 씁니다.']])}</div></section>
+    <section><div class="sh"><div><h2>${LEAGUE.name}가 함께하고 있습니다</h2><div class="sub">2026~2027 시즌</div></div><a class="more" href="${BASE}?league=${LEAGUE.id}#league">리그 보기</a></div>
+      <div class="nums" id="abNums" hidden></div></section>
+    <section><div class="sh"><h2>자주 묻는 질문</h2></div>
+      <div class="card ab-faq">${[
+    ['이용 비용은 얼마인가요?', '리그 규모와 필요한 기능을 확인한 뒤 신청 시 안내해 드립니다.'],
+    ['아이스하키가 아닌 종목도 신청할 수 있나요?', '네, 다른 종목의 리그도 신청을 받습니다. 종목에 필요한 기록 항목을 확인한 뒤 안내해 드립니다.'],
+    ['신청할 때 무엇을 준비하면 되나요?', '리그 또는 팀 이름과 대표자 연락처만 있으면 신청할 수 있습니다. 승인 후 선수 이름과 등번호가 담긴 명단을 요청드립니다.'],
+    ['선수들이 앱을 따로 설치해야 하나요?', '아니요. 인터넷 브라우저에서 바로 쓸 수 있고, 휴대폰 홈 화면에 추가하면 앱처럼 열립니다.'],
+    ['홈페이지에 선수 정보가 얼마나 공개되나요?', '이름, 등번호, 소속 팀과 경기 기록만 공개됩니다. 선수 사진은 홈페이지에 나오지 않습니다.'],
+  ].map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>
+  </div>
+  <div class="ab-end"><div class="wrap"><h2>우리 리그도 시작해 보세요</h2><p>신청을 남겨 주시면 확인 후 연락드립니다.</p><a class="btn blue big" href="${link('join')}">참가 신청하러 가기</a></div></div>
+  </div>`;
+};
+
 const joinBlock = () => `<div class="join" id="join"><div class="wrap">
   <div class="eyebrow">리그 모집</div>
   <h2 style="font-size:clamp(26px,4vw,34px)">ON THE ICE 참여하기</h2>
-  <p style="color:var(--gray);font-size:17px;margin-top:10px">리그 관리가 필요하시면 언제든지 신청해 주세요. 승인 후 리그 페이지와 선수 계정을 만들어 드립니다.</p>
-  <div class="feat">
-    <div><b>경기 기록</b><span>경기 기록만 넣으면 순위와 선수 개인의 기록이 바로 정리됩니다.</span></div>
-    <div><b>선수 개인 계정</b><span>앱에서 직접 내 기록을 확인하고 팀 게시판을 활용할 수 있습니다.</span></div>
-    <div><b>경기 예측</b><span>경기 전 결과와 득점자를 맞히는 예측으로 리그가 더 재밌어집니다.</span></div>
-    <div><b>전광판·기록지</b><span>태블릿 전광판으로 경기를 진행하고 기록지를 그대로 남깁니다.</span></div>
-  </div>
+  <p style="color:var(--gray);font-size:17px;margin-top:10px">리그 관리가 필요하시면 언제든지 신청해 주세요. 승인 후 리그 페이지와 선수 계정을 만들어 드립니다. <a class="more" href="${link('about')}">서비스 소개 보기</a></p>
   <div class="steps">
     <div><b>참가 신청</b><span>리그 또는 팀 대표가 참가 신청 버튼으로 신청</span></div>
     <div><b>승인·자료 요청</b><span>ON THE ICE가 확인하고 팀원 명단을 요청</span></div>
